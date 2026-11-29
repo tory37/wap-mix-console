@@ -37,7 +37,7 @@ Lua ReaScripts for the WAP mix. Pure REAPER API. No SWS or JS extension.
 - `orch_str_vln` and `orch_str_vc` merge into one `orch_str`: 4 channels, fader `-14 dB`, `fx_hall` send at `-12 dB`.
 
 **Melody and vocal sends:**
-- `gtr_oct` sends to `fx_hall` at `-16 dB` and to `fx_inst_dly` at `-14 dB`. Its width is `0%`. `gtr_oct_l` / `_r` pan `100% L` / `100% R`.
+- `gtr_oct` sends to `fx_hall` at `-16 dB` and to `fx_inst_dly` at `-14 dB`. Its width stays `100%`; narrow it by ear (about `90%`) to pull the pair in a little. `gtr_oct_l` / `_r` pan `100% L` / `100% R`.
 - `gtr_amb` sends pre-fader to `fx_hall` at `-14 dB`.
 - `vox_ld_bus` sends to `fx_vox_hall` at `-16 dB`. Its `fx_vox_dly` send is `-12 dB` (was `-inf`).
 

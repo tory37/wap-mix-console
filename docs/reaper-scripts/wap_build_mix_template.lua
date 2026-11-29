@@ -168,8 +168,9 @@ local TEMPLATE = {
   { level = 4, name = "gtr_ld_harm",     group = "guitars", pan = 0.4,  width = 0 },
   { level = 3, name = "gtr_mel_bus",     group = "guitars", sends = { fx_send("fx_hall") } },
   { level = 4, name = "gtr_cln_l",       group = "guitars", pan = -0.65, width = 0 },
-  -- Doubled melody pair: two real takes, hard panned. width 0 on gtr_oct sums them after its plugins.
-  { level = 4, name = "gtr_oct",         group = "guitars", width = 0, sends = {
+  -- Doubled melody pair: two real takes, hard panned. gtr_oct stays at width 100% so the
+  -- pair keeps its spread; narrow the folder width by ear (about 90%) to pull them in a little.
+  { level = 4, name = "gtr_oct",         group = "guitars", width = 1, sends = {
       fx_send("fx_hall", OCT_HALL_DB), fx_send("fx_inst_dly", OCT_DELAY_DB),
   } },
   { level = 5, name = "gtr_oct_l",       group = "guitars", pan = -1, width = 0 },
