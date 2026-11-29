@@ -30,7 +30,7 @@
           <tr><th scope="col">Bus</th><th scope="col">Pan</th><th scope="col">Sends &amp; ducking</th><th scope="col">soothe2 low cut</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>gtr_rhy_bus</code></td><td><span class="mono">100% L/R</span></td><td>Zero reverb or delay sends. Keys: <code>sc_snare</code> on 3/4 (optional duck, bypassed by default) and <code>sc_spotlight</code> on 5/6. The <code>instrument_bus</code> duck is the default vocal pocket.</td><td><span class="mono">1.5&ndash;2.0 kHz</span></td></tr>
+          <tr><td><code>gtr_rhy_bus</code></td><td><span class="mono">Mains 100% L/R, stringy about 80% L/R</span></td><td>One send only: post-fader <code>-12 dB</code> &rarr; <code>fx_rhythm_room</code>, a short filtered room. No other reverb or delay. Keys: <code>sc_snare</code> on 3/4 (TDR Nova snare duck) and <code>sc_spotlight</code> on 5/6. The <code>instrument_bus</code> duck is the default vocal pocket.</td><td><span class="mono">About 3.5 kHz (works on 3.5&ndash;6.5 kHz)</span></td></tr>
           <tr><td><code>gtr_ld_bus</code></td><td><span class="mono">Lead 10% L, harmony 40% R</span></td><td>No sidechain key. Post-fader &rarr; <code>fx_inst_plate</code> and <code>fx_inst_dly</code>.</td><td><span class="mono">600 Hz&ndash;1.0 kHz</span></td></tr>
           <tr><td><code>gtr_mel_bus</code></td><td><span class="mono">Cleans &plusmn;65%, octave pair &plusmn;70%</span></td><td>No key of its own. The <code>instrument_bus</code> duck covers it. Post-fader <code>-12 dB</code> &rarr; <code>fx_hall</code>.</td><td><span class="mono">None</span></td></tr>
         </tbody>
@@ -41,10 +41,11 @@
 
   <section class="section">
     <h2 id="rhythm">Rhythm guitars</h2>
-    <p>Hard-pan the 7-string rhythms <code>100% L/R</code>. Keep them <strong>100% dry</strong>. JW BG-Guitars with Chug Slayer tames Drop G&ndash;Bb palm-mute boom.</p>
+    <p>Hard-pan the 7-string main rhythms <code>100% L/R</code>. Keep the amp sims <strong>dry</strong>: the only space is one short, filtered room send from the bus (see <a href="#rhythm-room">Rhythm room</a>). A dynamic <code>130&ndash;220 Hz</code> band on the last TDR Nova tames Drop G&ndash;Bb palm-mute boom.</p>
 
     <h3 id="rhythm-layout">Track layout: amp blend</h3>
-    <p>The template builds an amp blend, not a quad. Both DIs sum into one pitch-shift bus, <code>gtr_rhy_pitch</code>. It feeds two amp sims. Amp A carries the tone. Amp B, the clarity amp, sits under it.</p>
+    <p>The template builds an amp blend, not a quad. Each DI carries its own pitch shifter and feeds its side of two amp pairs. Amp A is the main pair: Disruptor Protomech, hard L/R at <code>0 dB</code>. Amp B is the stringy clarity pair: Disruptor Replica, about <code>80% L/R</code>, in a folder at <code>-8 dB</code> (range <code>-6 to -10 dB</code>) under the mains.</p>
+    <p><strong>Crossed pairing.</strong> Put the darker of the two stringy tracks on the side of the brighter main. Reasoning: each side then sums to a similar tone, so the wall stays even L/R and the vocal pocket in the center stays clear. Check polarity between each main and its stringy track, one side at a time (see <a href="#rhythm-amp-b">Amp B: clarity layer</a>).</p>
     <div class="table-wrap">
       <table class="table">
         <thead>
@@ -52,24 +53,24 @@
         </thead>
         <tbody>
           <tr><td><code>gtr_rhy_bus</code></td><td>Rhythm bus, 6 channels. Holds the post-amp chain below.</td><td>Keys: <code>sc_snare</code> on 3/4, <code>sc_spotlight</code> on 5/6. Sends only 1/2 to its parent.</td></tr>
-          <tr><td><code>gtr_rhy_pitch</code></td><td>Folder inside <code>gtr_rhy_bus</code>. Holds the <a href="#rhythm-pitch">pitch shifter</a>.</td><td>Master/Parent Send OFF. Post-fader <code>0.0 dB</code> sends &rarr; <code>gtr_rhy_amp_a</code> and <code>gtr_rhy_amp_b</code>.</td></tr>
-          <tr><td><code>gtr_rhy_l</code> / <code>gtr_rhy_r</code></td><td>DIs inside <code>gtr_rhy_pitch</code>.</td><td>Pan <span class="mono">100% L</span> / <span class="mono">100% R</span>, width <span class="mono">0%</span>. No sends. The folder carries them.</td></tr>
-          <tr><td><code>gtr_rhy_amp_a</code></td><td>Main amp inside <code>gtr_rhy_bus</code>: a stereo amp sim.</td><td>Fed only by the <code>gtr_rhy_pitch</code> send.</td></tr>
-          <tr><td><code>gtr_rhy_amp_b</code></td><td>Clarity amp inside <code>gtr_rhy_bus</code>: a second stereo amp sim.</td><td>Fed only by the <code>gtr_rhy_pitch</code> send. Post-fader sends carry the pan, so both amps get the same L/R image.</td></tr>
+          <tr><td><code>gtr_rhy_di_l</code> / <code>gtr_rhy_di_r</code></td><td>DIs inside <code>gtr_rhy_bus</code>. Each holds its gate and the <a href="#rhythm-pitch">pitch shifter</a>.</td><td>Master/Parent Send OFF. Post-fader <code>0.0 dB</code> sends &rarr; the same side of amp A and amp B (<code>_l</code> to <code>_l</code>, <code>_r</code> to <code>_r</code>).</td></tr>
+          <tr><td><code>gtr_rhy_amp_a_l</code> / <code>gtr_rhy_amp_a_r</code></td><td>Main pair inside <code>gtr_rhy_bus</code>: one Disruptor on Protomech per side. 4 channels, pan <span class="mono">100% L</span> / <span class="mono">100% R</span>, fader <code>0 dB</code>.</td><td>Fed only by its side's DI send.</td></tr>
+          <tr><td><code>gtr_rhy_amp_b</code></td><td>Folder inside <code>gtr_rhy_bus</code> for the stringy clarity pair. Fader <code>-8 dB</code> (range <code>-6 to -10 dB</code>).</td><td>Sums <code>gtr_rhy_amp_b_l</code> / <code>_r</code> into <code>gtr_rhy_bus</code>.</td></tr>
+          <tr><td><code>gtr_rhy_amp_b_l</code> / <code>gtr_rhy_amp_b_r</code></td><td>Inside <code>gtr_rhy_amp_b</code>: one Disruptor on Replica per side. Pan <span class="mono">80% L</span> / <span class="mono">80% R</span>.</td><td>Fed only by its side's DI send.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>One amp sim instance on each amp track processes both hard-panned DIs. That works only in the sim's stereo input mode. Disruptor has an Input button with mono and stereo modes. Its stereo mode processes "two instruments simultaneously". Archetype Nolly, Gojira and Petrucci and Fortin Nameless each have a Stereo switch, because the original hardware takes a mono input. Set stereo on amp A, amp B and the pitch shifter. To check, solo <code>gtr_rhy_l</code>: the sound must stay left. If it spreads right, the sim is still in mono mode.</p>
+    <p>Each amp track gets one DI, so each sim instance processes one guitar. Disruptor has an Input button with mono and stereo modes. Its stereo mode processes "two instruments simultaneously". Archetype Nolly, Gojira and Petrucci and Fortin Nameless each have a Stereo switch, because the original hardware takes a mono input. Reasoning: with one DI per instance, stereo mode is not needed. The amp track's pan places the side. To check, solo <code>gtr_rhy_di_l</code>: only the left amps must sound.</p>
     <ol class="steps">
-      <li><div><span class="steps__title">Width 0% on the DIs</span><p>The template sets the DIs to stereo pan mode with width 0%. Each DI is summed to mono, then panned. A stereo plugin on a DI cannot be half-muted by balance pan.</p></div></li>
+      <li><div><span class="steps__title">DIs stay centered</span><p>The DIs do not reach <code>gtr_rhy_bus</code>, and their post-fader sends carry their pan. Leave the DIs centered. The amp tracks do the panning.</p></div></li>
       <li><div><span class="steps__title">Set amp A alone first</span><p>Mute <code>gtr_rhy_amp_b</code>. Dial the full tone on amp A.</p></div></li>
-      <li><div><span class="steps__title">Blend amp B under it</span><p>Unmute amp B with its fader down. Raise it until the pick attack and note definition clear up, then back off a little. Amp A stays the louder amp (starting point).</p></div></li>
-      <li><div><span class="steps__title">Check polarity</span><p>Two amp sims can partly cancel. Flip amp B's polarity with the Invert Polarity button on its Disruptor cab and keep the fuller, tighter result. Full procedure in <a href="#rhythm-amp-b">Amp B: clarity layer</a>.</p></div></li>
+      <li><div><span class="steps__title">Blend amp B under it</span><p>Unmute amp B with its fader down. Raise it until the pick attack and note definition clear up, then back off a little. It lands around <code>-6 to -10 dB</code>. Amp A stays the louder amp (starting point).</p></div></li>
+      <li><div><span class="steps__title">Check polarity, each side</span><p>Two amp sims can partly cancel. Check each main against its stringy track, left then right. Flip amp B's polarity with the Invert Polarity button on its Disruptor cab and keep the fuller, tighter result. Full procedure in <a href="#rhythm-amp-b">Amp B: clarity layer</a>.</p></div></li>
       <li><div><span class="steps__title">Check mono</span><p>Sum the mix to mono. The rhythm wall must not hollow out when amp B comes in.</p></div></li>
     </ol>
 
-    <h3 id="rhythm-pitch">Pitch shift: gtr_rhy_pitch</h3>
-    <p>Archetype Petrucci on <code>gtr_rhy_pitch</code> works only as a pitch shifter. Its Transpose knob is set per song. Songs with no shift: Transpose 0, or bypass the plugin.</p>
+    <h3 id="rhythm-pitch">Pitch shift: gtr_rhy_di_l / gtr_rhy_di_r</h3>
+    <p>Archetype Petrucci on each rhythm DI works only as a pitch shifter. Set the same Transpose on both. Its Transpose knob is set per song. Songs with no shift: Transpose 0, or bypass the plugin.</p>
     <ol class="rack">
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">P</div>
@@ -80,19 +81,19 @@
             <span class="tag">PITCH</span>
             <button type="button" class="copy-btn" data-copy="guitars-rhy-pitch" aria-label="Copy Archetype Petrucci pitch shifter settings"></button>
           </div>
-          <dl class="kv" id="guitars-rhy-pitch" data-copy-title="gtr_rhy_pitch - Archetype Petrucci (pitch only)">
-            <div class="kv__item"><dt>Track</dt><dd>gtr_rhy_pitch, the only plugin. The DI gates stay first on gtr_rhy_l and gtr_rhy_r</dd></div>
-            <div class="kv__item"><dt>Input mode</dt><dd>Stereo. Mono mode collapses the L/R double to the center</dd></div>
+          <dl class="kv" id="guitars-rhy-pitch" data-copy-title="gtr_rhy_di_l / gtr_rhy_di_r - Archetype Petrucci (pitch only)">
+            <div class="kv__item"><dt>Track</dt><dd>gtr_rhy_di_l and gtr_rhy_di_r, after the DI gate</dd></div>
+            <div class="kv__item"><dt>Input mode</dt><dd>Mono. Each instance carries one DI (reasoning)</dd></div>
             <div class="kv__item"><dt>Transpose</dt><dd>Per song, in semitones (range -12 to +12). 0 when the song needs no shift</dd></div>
             <div class="kv__item"><dt>Gate</dt><dd>Off. The kHs Gate on each DI does this job</dd></div>
-            <div class="kv__item"><dt>Doubler</dt><dd>Off. The manual says it is disabled in stereo mode anyway</dd></div>
+            <div class="kv__item"><dt>Doubler</dt><dd>Off</dd></div>
             <div class="kv__item"><dt>Pedals</dt><dd>All off</dd></div>
             <div class="kv__item"><dt>Amp</dt><dd>Power switch off (bypasses the amplifier section)</dd></div>
             <div class="kv__item"><dt>EQ, Cab, rack FX</dt><dd>All off: 4-Band EQ, every IR loader and the room mic, Chorus, Delay, Reverb</dd></div>
             <div class="kv__item"><dt>Input / Output gain</dt><dd>Unity. Gain staging happens on the amps (starting point)</dd></div>
             <div class="kv__item"><dt>No shift</dt><dd>Transpose 0 or bypass the plugin</dd></div>
           </dl>
-          <p class="rack__why">The Petrucci manual: the Transpose knob "moves the signal up or down in pitch by a constant interval (+12/-12 semitones)". Reasoning: one shifter ahead of both amps gives both the same shifted signal and the same latency, so amp A and amp B stay aligned. The parent send is off, so the dry DIs never reach <code>gtr_rhy_bus</code>.</p>
+          <p class="rack__why">The Petrucci manual: the Transpose knob "moves the signal up or down in pitch by a constant interval (+12/-12 semitones)". Reasoning: each shifter sits ahead of both amps on its side, so amp A and amp B get the same shifted signal and the same latency, and stay aligned. The DIs' parent send is off, so the dry DIs never reach <code>gtr_rhy_bus</code>.</p>
         </div>
       </li>
     </ol>
@@ -109,17 +110,22 @@
             <button type="button" class="copy-btn" data-copy="guitars-rhy-amp" aria-label="Copy Toneforge Disruptor settings"></button>
           </div>
           <dl class="kv" id="guitars-rhy-amp" data-copy-title="Slot A - Toneforge Disruptor">
-            <div class="kv__item"><dt>Input</dt><dd>Stereo (Input button). Mono mode collapses the L/R double to the center</dd></div>
+            <div class="kv__item"><dt>Input</dt><dd>Mono (Input button). Each instance carries one DI; the track pan places the side (reasoning)</dd></div>
             <div class="kv__item"><dt>Mode</dt><dd>7 STR, tuning to match the guitar</dd></div>
-            <div class="kv__item"><dt>Amplifier</dt><dd>Replica (mid-gain crunch). Protomech is the high-gain channel and too much gain for WAP</dd></div>
-            <div class="kv__item"><dt>Tone (gain, EQ, boost, cab)</dt><dd>Tory dials it by ear</dd></div>
+            <div class="kv__item"><dt>Amplifier</dt><dd>Protomech, the main pair. Mode, gain and EQ: Tory dials it by ear</dd></div>
+            <div class="kv__item"><dt>Input knob</dt><dd>Lower it until the input meter stays out of the red</dd></div>
+            <div class="kv__item"><dt>DI Match (optional)</dt><dd>Matches your DI to a reference DI. Works on DI tracks only</dd></div>
+            <div class="kv__item"><dt>Boost</dt><dd>Fuel Injected Overdrive in the Pedals section, in front of the amp. Drive down, Level up. Values: Tory dials it by ear</dd></div>
+            <div class="kv__item"><dt>Mics</dt><dd>Dynamic 57 (SM57) plus some Ribbon. Position and blend: Tory dials it by ear</dd></div>
+            <div class="kv__item"><dt>Digital EQ HPF</dt><dd>105&ndash;115 Hz, slope 6, 12 or 18 dB/oct</dd></div>
+            <div class="kv__item"><dt>Digital EQ LPF</dt><dd>7.8&ndash;8.5 kHz, slope 6, 12 or 18 dB/oct</dd></div>
             <div class="kv__item"><dt>Battle For Utopia Reverb</dt><dd>Bypassed</dd></div>
             <div class="kv__item"><dt>High-Tech Delay</dt><dd>Bypassed</dd></div>
-            <div class="kv__item"><dt>Cab A / Cab B pan</dt><dd>Center. Each cab has its own Pan Slider. Off-center pans skew the L/R double. Run the solo-left test with dual cab on</dd></div>
-            <div class="kv__item"><dt>Autonomous Dynamic System (optional)</dt><dd>Off. Turn on the low end compressor only if chugs still jump with Chug Slayer on, and set it by ear</dd></div>
+            <div class="kv__item"><dt>Cab A / Cab B pan</dt><dd>Center. Each cab has its own Pan Slider. The track pan places the side, so off-center cab pans only skew it</dd></div>
+            <div class="kv__item"><dt>Autonomous Dynamic System (optional)</dt><dd>Off. Turn on the low end compressor only if chugs still jump with the bus Nova palm-mute band on, and set it by ear</dd></div>
             <div class="kv__item"><dt>Gate</dt><dd>Off when kHs Gate sits on the DIs (see amp B gating). Without a DI gate: Threshold high enough to close between chugs</dd></div>
           </dl>
-          <p class="rack__why">WAP is a mid-gain band, so the Replica channel fits. The manual lists Protomech as the high-gain channel, and that is too much gain for this sound. JST built the Autonomous Dynamic System to stop down-tuned low end from dominating the tone. Chug Slayer on the bus is the first chug control, so the ADS stays off unless it is still needed.</p>
+          <p class="rack__why">Protomech carries the weight of the main pair. Replica on amp B adds the string detail on top. The manual: the Input knob "performs best when this value does not reach red on the input meter". DI Match "adjusts the frequency content (spectral) and volume (level) of the input signal to match a desired reference DI". The Digital EQ pass filters offer 6, 12 or 18 dB/oct. The HPF and LPF here are cleanup filters, not tone. JST built the Autonomous Dynamic System to stop down-tuned low end from dominating the tone. The bus Nova palm-mute band is the first chug control, so the ADS stays off unless it is still needed.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
             <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">Toneforge Misha Mansoor (Advanced)</span></span>
@@ -134,7 +140,7 @@
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
       <div class="callout__body">
         <span class="callout__title">No tone knob values in this guide</span>
-        <p>The guide gives no gain, EQ, boost or cab values for the amps. Tory dials amp A and amp B by ear. The rows above cover only the functional settings: input mode, tuning mode, bypassed effects, pans and gating.</p>
+        <p>The guide gives no gain, mid, presence, boost-pedal, mic position or mic blend values for the amps. Tory dials amp A and amp B by ear. The rows above cover only the functional settings: input mode, tuning mode, which mics, boost placement, bypassed effects, pans, gating and the cleanup pass filters.</p>
       </div>
     </div>
     <div class="settings">
@@ -150,24 +156,24 @@
           <div class="kv__item"><dt>Protomech channel (high gain)</dt><dd>Mode (Monolith, Dielectric, Aggression, Mechanized, Damaged), Gain, Bass, Middle, Treble, Presence, Volume</dd></div>
           <div class="kv__item"><dt>Pedals / Effects</dt><dd>Descent Chorus, Soul Hacker Lofi, Fuel Injected Overdrive (Drive, Level, Bass, Treble), Battle For Utopia Reverb, High-Tech Delay, Sidewidener II, Pixelator</dd></div>
           <div class="kv__item"><dt>Cab</dt><dd>Rectifire 4x12, Rectifire 2x12, M60B 4x12, External IR, DI blend. Mics: Condenser, Dynamic 421, Dynamic 57, Ribbon</dd></div>
-          <div class="kv__item"><dt>Post-amp</dt><dd>Smooth (resonance reduction), Digital EQ (24 bands, dynamic, Kill Resonances), Analog EQ</dd></div>
+          <div class="kv__item"><dt>Post-amp</dt><dd>Smooth (resonance reduction), Digital EQ (24 bands, dynamic, Kill Resonances; HPF and LPF at 6, 12 or 18 dB/oct), Analog EQ</dd></div>
           <div class="kv__item"><dt>Autonomous Dynamic System</dt><dd>Low end compressor: Crossover (20&ndash;400 Hz), Intensity, Volume. Limiter: Threshold</dd></div>
         </dl>
       </div>
     </div>
-    <p>Any Archetype or Fortin alternative: set its Stereo switch ON. Fortin's stereo mode also pans the microphones internally "as dual distance". Use one mic, or run the solo-left test with both mics on.</p>
+    <p>Any Archetype or Fortin alternative: leave its Stereo switch off, one instance per side (reasoning). Fortin's stereo mode pans the microphones internally "as dual distance", which the one-DI layout does not need.</p>
 
     <h3 id="rhythm-amp-b">Amp B: clarity layer</h3>
-    <p>Amp B puts back the pick attack and string detail that amp A compresses away. It is a lower-gain, brighter amp tucked under amp A. Joey Sturgis, Taylor Larson, Carson Slovak and Buster Odeholm all blend a version of it. Sturgis puts the main amp at about 90% of the final tone. If you hear amp B as a separate sound, it is too loud.</p>
+    <p>Amp B puts back the pick attack and string detail that amp A compresses away. It is the stringy pair: Disruptor Replica, lower gain and brighter than the Protomech mains, about <code>80% L/R</code>, <code>-6 to -10 dB</code> under amp A. Joey Sturgis, Taylor Larson, Carson Slovak and Buster Odeholm all blend a version of it. Sturgis puts the main amp at about 90% of the final tone. If you hear amp B as a separate sound, it is too loud.</p>
     <div class="table-wrap">
       <table class="table">
         <thead>
           <tr><th scope="col">Range</th><th scope="col">Owner</th><th scope="col">Amp B setting</th></tr>
         </thead>
         <tbody>
-          <tr><td><span class="mono">Below 200&ndash;300 Hz</span></td><td>Amp A</td><td>High-pass amp B at <span class="mono">200&ndash;300 Hz</span> (starting point). This also removes most of the low-mid comb filtering between the two sims.</td></tr>
+          <tr><td><span class="mono">Below 160&ndash;200 Hz</span></td><td>Amp A</td><td>High-pass amp B at <span class="mono">160&ndash;200 Hz</span> in its Disruptor Digital EQ. This also removes most of the low-mid comb filtering between the two sims.</td></tr>
           <tr><td><span class="mono">1&ndash;5 kHz</span></td><td>Amp B</td><td>Pick and string detail. Leave this range open.</td></tr>
-          <tr><td><span class="mono">Above 6&ndash;8 kHz</span></td><td>Bus low pass</td><td>Optional amp B low pass at <span class="mono">6&ndash;8 kHz</span> if fizz grows (starting point).</td></tr>
+          <tr><td><span class="mono">Above 6.2&ndash;6.8 kHz</span></td><td>Amp A</td><td>Low-pass amp B at <span class="mono">6.2&ndash;6.8 kHz</span> in its Disruptor Digital EQ, so its fizz stays out.</td></tr>
         </tbody>
       </table>
     </div>
@@ -182,20 +188,23 @@
             <button type="button" class="copy-btn" data-copy="guitars-rhy-amp-b" aria-label="Copy amp B Toneforge Disruptor settings"></button>
           </div>
           <dl class="kv" id="guitars-rhy-amp-b" data-copy-title="Slot B - Toneforge Disruptor (clarity layer)">
-            <div class="kv__item"><dt>Input</dt><dd>Stereo (Input button)</dd></div>
-            <div class="kv__item"><dt>Amplifier</dt><dd>Lower gain and brighter than amp A, for example Martyr (clean to crunch)</dd></div>
-            <div class="kv__item"><dt>Tone (gain, EQ, boost, cab)</dt><dd>Tory dials it by ear</dd></div>
+            <div class="kv__item"><dt>Input</dt><dd>Mono (Input button), one instance per side (reasoning)</dd></div>
+            <div class="kv__item"><dt>Amplifier</dt><dd>Replica, the stringy clarity pair. Lower gain and brighter than the Protomech mains. Gain and EQ: Tory dials it by ear</dd></div>
+            <div class="kv__item"><dt>Input knob</dt><dd>Lower it until the input meter stays out of the red</dd></div>
+            <div class="kv__item"><dt>Boost</dt><dd>Fuel Injected Overdrive in front of the amp. Drive down, Level up. Values: Tory dials it by ear</dd></div>
+            <div class="kv__item"><dt>Mics</dt><dd>Dynamic 57 (SM57) only. No Ribbon. Position: Tory dials it by ear</dd></div>
             <div class="kv__item"><dt>Battle For Utopia Reverb</dt><dd>Bypassed</dd></div>
             <div class="kv__item"><dt>High-Tech Delay</dt><dd>Bypassed</dd></div>
             <div class="kv__item"><dt>Gate</dt><dd>Off. The DI gate does this job</dd></div>
             <div class="kv__item"><dt>Cab</dt><dd>One cab. Disable the second cab if you load an External IR. Cab pan: center</dd></div>
             <div class="kv__item"><dt>Cab Invert Polarity</dt><dd>On only if the flip wins the polarity check</dd></div>
-            <div class="kv__item"><dt>Fader</dt><dd>-8 to -12 dB under amp A (starting point)</dd></div>
+            <div class="kv__item"><dt>Pan</dt><dd>About 80% L/R. Crossed pairing: the darker stringy track goes on the brighter main's side</dd></div>
+            <div class="kv__item"><dt>Fader</dt><dd>-6 to -10 dB under amp A (starting point)</dd></div>
           </dl>
-          <p class="rack__why">Sturgis's mid-gain "spank" layer is "not about adding more gain; it's about adding clarity". The guide gives no knob values for amp B. Tory dials it by ear under amp A.</p>
+          <p class="rack__why">Sturgis's mid-gain "spank" layer is "not about adding more gain; it's about adding clarity". The guide gives no knob values for amp B. Tory dials it by ear under amp A. Reasoning: SM57 alone keeps amp B bright and stringy. The ribbon's low-mid body belongs to the mains.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
-            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">Disruptor, Replica channel at lower gain</span></span>
+            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">Disruptor, Martyr channel (clean to crunch)</span></span>
             <span class="alt"><span class="alt__tag">OTHER</span><span class="alt__name">Archetype Nolly, Crunch amp</span></span>
             <span class="alt"><span class="alt__tag">OTHER</span><span class="alt__name">Archetype Nolly, Clean amp</span></span>
             <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">Bassforge Bonecrusher or Hellraiser (bass amp, niche)</span></span>
@@ -206,16 +215,20 @@
         <div class="rack__num" aria-hidden="true">1</div>
         <div class="rack__body">
           <div class="rack__head">
-            <h4 class="rack__name">JST EQ</h4>
+            <h4 class="rack__name">Disruptor Digital EQ (amp B, post-amp)</h4>
             <span class="chip">JST</span>
             <span class="tag">EQ</span>
-            <button type="button" class="copy-btn" data-copy="guitars-rhy-amp-b-eq" aria-label="Copy amp B JST EQ settings"></button>
+            <button type="button" class="copy-btn" data-copy="guitars-rhy-amp-b-eq" aria-label="Copy amp B Digital EQ settings"></button>
           </div>
-          <dl class="kv" id="guitars-rhy-amp-b-eq" data-copy-title="Amp B slot 1 - JST EQ">
-            <div class="kv__item"><dt>High Pass</dt><dd>200&ndash;300 Hz (starting point)</dd></div>
-            <div class="kv__item"><dt>Low Pass</dt><dd>Optional, 6&ndash;8 kHz if fizz grows (starting point)</dd></div>
+          <dl class="kv" id="guitars-rhy-amp-b-eq" data-copy-title="Amp B slot 1 - Disruptor Digital EQ">
+            <div class="kv__item"><dt>High Pass</dt><dd>160&ndash;200 Hz, slope 6, 12 or 18 dB/oct</dd></div>
+            <div class="kv__item"><dt>Low Pass</dt><dd>6.2&ndash;6.8 kHz, slope 6, 12 or 18 dB/oct</dd></div>
           </dl>
-          <p class="rack__why">Amp A owns the lows. Sturgis cuts his low-gain layer around 250 Hz. Odeholm filters out everything that does not add string detail. Larson low-passes guitars at 7&ndash;8 kHz.</p>
+          <p class="rack__why">Amp A owns the lows and the top. These are cleanup filters inside amp B's own Disruptor, so no extra plugin is needed. Sturgis cuts his low-gain layer around 250 Hz. Odeholm filters out everything that does not add string detail. Larson low-passes guitars at 7&ndash;8 kHz.</p>
+          <div class="alts">
+            <span class="label alts__title">Alternatives</span>
+            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">JST EQ on amp B, same corners (no documented slope control)</span></span>
+          </div>
         </div>
       </li>
       <li class="rack__slot">
@@ -232,7 +245,7 @@
             <div class="kv__item"><dt>Dual cab</dt><dd>Press it on both cabs</dd></div>
             <div class="kv__item"><dt>Extra plugin</dt><dd>None needed</dd></div>
           </dl>
-          <p class="rack__why">The Disruptor manual: the cab's Invert Polarity button "inverts the polarity of the processed signal". It flips amp B without a separate plugin. Use it only if the flipped setting sounds fuller.</p>
+          <p class="rack__why">The Disruptor manual: the cab's Invert Polarity button "inverts the polarity of the processed signal". It flips amp B without a separate plugin. Use it only if the flipped setting sounds fuller. Reasoning: each side has its own amp B instance, so flip only the side that wins.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
             <span class="alt"><span class="alt__tag">OTHER</span><span class="alt__name">kHs Channel Mixer, Left to Left and Right to Right at -1, cross feeds 0</span></span>
@@ -241,10 +254,10 @@
         </div>
       </li>
     </ol>
-    <p><strong>Blend.</strong> Start amp B <span class="mono">8&ndash;12 dB</span> under amp A (starting point). Raise it until it adds the detail you want, then pull it back slightly. Set the final level by ear in the full mix.</p>
-    <p><strong>Phase.</strong> Two different sims on one DI always interact. Plugin latency and cab IR timing differ, so amp B can arrive a few samples off. The pitch shifter sits before both amps, so its latency adds equally to both and does not change this check.</p>
+    <p><strong>Blend.</strong> Start amp B <span class="mono">6&ndash;10 dB</span> under amp A (starting point). Raise it until it adds the detail you want, then pull it back slightly. Set the final level by ear in the full mix.</p>
+    <p><strong>Phase.</strong> Two different sims on one DI always interact. Plugin latency and cab IR timing differ, so amp B can arrive a few samples off. Each DI's pitch shifter sits before both amps on its side, so its latency adds equally to both and does not change this check.</p>
     <ol class="steps">
-      <li><div><span class="steps__title">Set up the check</span><p>Solo <code>gtr_rhy_amp_a</code> and <code>gtr_rhy_amp_b</code>. Bring amp B up to amp A's level. Sum the monitor to mono.</p></div></li>
+      <li><div><span class="steps__title">Set up the check</span><p>Solo <code>gtr_rhy_amp_a_l</code>, <code>gtr_rhy_amp_a_r</code> and <code>gtr_rhy_amp_b</code>. Bring amp B up to amp A's level. Sum the monitor to mono. Check each side: the left main against its stringy track, then the right.</p></div></li>
       <li><div><span class="steps__title">Polarity first</span><p>Flip amp B's polarity. Keep the setting with more low-mid body.</p></div></li>
       <li><div><span class="steps__title">Then single-sample nudges</span><p>If both settings sound hollow, delay amp B one sample at a time and A/B each step. MAutoAlign or MTrackAlign can do this <span class="chip">unverified</span>.</p></div></li>
       <li><div><span class="steps__title">Back to blend level</span><p>Pull amp B back down. Redo the check after any amp, cab or IR change.</p></div></li>
@@ -252,12 +265,12 @@
     <p><strong>Gating.</strong> Gate once on the DIs. Bypass the gates inside both sims. Two gates on two amps open and close at different times, so amp B's tails stick out. No source covers this case. It is a starting point.</p>
     <div class="settings">
       <div class="settings__head">
-        <span class="label">kHs Gate on gtr_rhy_l and gtr_rhy_r</span>
+        <span class="label">kHs Gate on gtr_rhy_di_l and gtr_rhy_di_r</span>
         <button type="button" class="copy-btn" data-copy="guitars-rhy-di-gate" aria-label="Copy kHs Gate on the DIs settings"></button>
       </div>
       <div class="settings__body">
-        <dl class="kv" id="guitars-rhy-di-gate" data-copy-title="kHs Gate on gtr_rhy_l and gtr_rhy_r">
-          <div class="kv__item"><dt>Placement</dt><dd>First plugin on each DI, before gtr_rhy_pitch. Both amps get the same gated signal</dd></div>
+        <dl class="kv" id="guitars-rhy-di-gate" data-copy-title="kHs Gate on gtr_rhy_di_l and gtr_rhy_di_r">
+          <div class="kv__item"><dt>Placement</dt><dd>First plugin on each DI, before the pitch shifter. Both amps on that side get the same gated signal</dd></div>
           <div class="kv__item"><dt>Threshold</dt><dd>High enough to close between chugs (starting point)</dd></div>
           <div class="kv__item"><dt>Tolerance</dt><dd>A few dB, so the gate does not chatter (starting point)</dd></div>
           <div class="kv__item"><dt>Hold, Release, Range</dt><dd>By ear on the fastest riff (starting point)</dd></div>
@@ -266,7 +279,7 @@
         </dl>
       </div>
     </div>
-    <p><strong>Compression.</strong> None on amp B by default. Distorted rhythms need little compression, and Chug Slayer and JSTClip on the bus cover it. A lower-gain amp keeps more pick spikes. If amp B jumps out on hard picks, add <span class="mono">1&ndash;2 dB</span> of light compression on amp B only (starting point).</p>
+    <p><strong>Compression.</strong> None on amp B by default. Distorted rhythms need little compression, and JST BG-Guitars and the Nova palm-mute band on the bus cover it. A lower-gain amp keeps more pick spikes. If amp B jumps out on hard picks, add <span class="mono">1&ndash;2 dB</span> of light compression on amp B only (starting point).</p>
 
     <h3 id="rhythm-tracking">Double or quad</h3>
     <div class="table-wrap">
@@ -280,7 +293,7 @@
         </tbody>
       </table>
     </div>
-    <p>This table is tracking guidance. The template builds the double. For a quad, add the second pair as two more DI tracks inside <code>gtr_rhy_pitch</code>. Give them the same width <span class="mono">0%</span> and no sends. The folder feeds both amps.</p>
+    <p>This table is tracking guidance. The template builds the double. For a quad, add the second pair as two more DI tracks in <code>gtr_rhy_bus</code>, set up like <code>gtr_rhy_di_l</code> / <code>_r</code>: Master/Parent Send off, gate and pitch shifter, post-fader <code>0.0 dB</code> sends to the amps on the side you pan them to.</p>
     <ol class="steps">
       <li><div><span class="steps__title">One player, both sides</span><p>Adam Dutkiewicz has the songwriter track both rhythm sides on Killswitch Engage records.</p></div></li>
       <li><div><span class="steps__title">Flatten the low string for chugs</span><p>Tune the low string about 15 cents flat for palm-mute sections. Hard picking pulls it sharp. Tune near zero for open chords.</p></div></li>
@@ -288,70 +301,62 @@
     </ol>
 
     <h3 id="rhythm-chain">Post-amp chain on gtr_rhy_bus</h3>
+    <p>Order: VTM, Revival, JST BG-Guitars, soothe2, JST EQ, Sidewidener II, then TDR Nova last.</p>
     <ol class="rack">
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">T</div>
         <div class="rack__body">
           <div class="rack__head">
-            <h4 class="rack__name">Virtual Tape Machines (optional)</h4>
+            <h4 class="rack__name">Virtual Tape Machines</h4>
             <span class="chip">Slate</span>
             <span class="tag">SAT</span>
-            <button type="button" class="copy-btn" data-copy="guitars-rhy-vtm" aria-label="Copy Virtual Tape Machines (optional) settings"></button>
+            <button type="button" class="copy-btn" data-copy="guitars-rhy-vtm" aria-label="Copy Virtual Tape Machines settings"></button>
           </div>
-          <dl class="kv" id="guitars-rhy-vtm" data-copy-title="Slot T - Virtual Tape Machines (optional)">
+          <dl class="kv" id="guitars-rhy-vtm" data-copy-title="Slot T - Virtual Tape Machines">
             <div class="kv__item"><dt>Machine</dt><dd>2-Inch 16-Track</dd></div>
             <div class="kv__item"><dt>Speed</dt><dd>30 ips</dd></div>
             <div class="kv__item"><dt>Tape Type</dt><dd>FG9</dd></div>
             <div class="kv__item"><dt>Bias</dt><dd>Normal</dd></div>
             <div class="kv__item"><dt>Noise Reduction</dt><dd>-80 dB, the lowest setting (default -24 dB)</dd></div>
           </dl>
-          <p class="rack__why">Optional first slot. The VTM manual says 30 ips has "an overall flatter frequency response, and a slightly extended high-end", with smooth saturation on peaks. So it rounds fast pick peaks but does not darken fizz. Use the JST EQ low pass and soothe2 for fizz. 15 ips adds more color: a fatter low end and more midrange bite, per the manual.</p>
+          <p class="rack__why">First slot. The VTM manual says 30 ips has "an overall flatter frequency response, and a slightly extended high-end", with smooth saturation on peaks. So it rounds fast pick peaks but does not darken fizz. Use the JST EQ low pass and soothe2 for fizz. 15 ips adds more color: a fatter low end and more midrange bite, per the manual.</p>
         </div>
       </li>
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">1</div>
         <div class="rack__body">
           <div class="rack__head">
-            <h4 class="rack__name">JST EQ</h4>
-            <span class="chip">JST</span>
-            <span class="tag">EQ</span>
-            <button type="button" class="copy-btn" data-copy="guitars-rhy-eq" aria-label="Copy JST EQ settings"></button>
+            <h4 class="rack__name">VM Revival</h4>
+            <span class="chip">Slate</span>
+            <span class="tag">HARM</span>
+            <button type="button" class="copy-btn" data-copy="guitars-rhy-revival" aria-label="Copy VM Revival settings"></button>
           </div>
-          <dl class="kv" id="guitars-rhy-eq" data-copy-title="Slot 1 - JST EQ">
-            <div class="kv__item"><dt>High Pass</dt><dd>85&ndash;100 Hz (JST EQ has no documented slope control)</dd></div>
-            <div class="kv__item"><dt>Low Pass</dt><dd>7.5&ndash;9 kHz</dd></div>
-            <div class="kv__item"><dt>Peak (narrow Q)</dt><dd>-2 to -4 dB @ 3.8&ndash;4.2 kHz</dd></div>
-            <div class="kv__item"><dt>Peak</dt><dd>+2 dB @ 1.8 kHz</dd></div>
-            <div class="kv__item"><dt>Fizz option</dt><dd>4 kHz, Filter Part Sustain, -3 dB</dd></div>
-            <div class="kv__item"><dt>Mud option</dt><dd>Optional, last chug control. 130&ndash;140 Hz Dynamic EQ band, fast attack, Processing Mode Stereo. Active on palm mutes only. Add it only if Chug Slayer and the ADS leave boom</dd></div>
+          <dl class="kv" id="guitars-rhy-revival" data-copy-title="Slot 1 - VM Revival">
+            <div class="kv__item"><dt>Thickness</dt><dd>Low, about 8&ndash;12 (starting point; Slate's docs give no scale)</dd></div>
+            <div class="kv__item"><dt>Shimmer</dt><dd>0</dd></div>
           </dl>
-          <p class="rack__why">Clears sub rumble and amp fizz. A Sustain-only cut keeps the pick transient bright. Mark Mynett uses the same frame: HPF about 85 Hz, LPF about 7.5 kHz, and a 131 Hz dynamic band for chug thump.</p>
-          <div class="alts">
-            <span class="label alts__title">Alternatives</span>
-            <span class="alt"><span class="alt__tag">STOCK</span><span class="alt__name">ReaEQ</span></span>
-            <span class="alt"><span class="alt__tag">SLATE</span><span class="alt__name">VM FG-S</span></span>
-          </div>
+          <p class="rack__why">Slate: Thickness "boosts the low-end to add fatness, punch, and body". Shimmer "enhances the high-end", and the wall needs no more top, so it stays at 0. Reasoning: a little body under the wall gives size without pushing into the vocal's range.</p>
         </div>
       </li>
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">2</div>
         <div class="rack__body">
           <div class="rack__head">
-            <h4 class="rack__name">JW BG-Guitars (first chug control)</h4>
+            <h4 class="rack__name">JST BG-Guitars</h4>
             <span class="chip">JST</span>
             <span class="tag">COMP</span>
-            <button type="button" class="copy-btn" data-copy="guitars-rhy-bg" aria-label="Copy JW BG-Guitars settings"></button>
+            <button type="button" class="copy-btn" data-copy="guitars-rhy-bg" aria-label="Copy JST BG-Guitars settings"></button>
           </div>
-          <dl class="kv" id="guitars-rhy-bg" data-copy-title="Slot 2 - JW BG-Guitars">
-            <div class="kv__item"><dt>Chug Slayer</dt><dd>ON</dd></div>
-            <div class="kv__item"><dt>Crush</dt><dd>2&ndash;3 dB GR, never more</dd></div>
-            <div class="kv__item"><dt>Loud</dt><dd>Set to level-match</dd></div>
+          <dl class="kv" id="guitars-rhy-bg" data-copy-title="Slot 2 - JST BG-Guitars">
+            <div class="kv__item"><dt>Mode</dt><dd>Clamp (Tame, Clamp or Smash)</dd></div>
+            <div class="kv__item"><dt>Threshold + Comp</dt><dd>Set for 2&ndash;3 dB GR, never more</dd></div>
             <div class="kv__item"><dt>Mix</dt><dd>100%</dd></div>
+            <div class="kv__item"><dt>Output</dt><dd>Set to level-match</dd></div>
           </dl>
-          <p class="rack__why">Amp distortion already limits the dynamic range. Many engineers do not compress rhythms at all. Chug Slayer does the main job here: it applies preset multiband compression in the low mids. It holds down low-end swings from palm mutes in the lower midrange. Open chords keep their low end. Turn it on first. Add the Disruptor ADS only if the amp output still jumps, and the JST EQ 131 Hz band last. Three stacked chug controls thin the low end.</p>
+          <p class="rack__why">Amp distortion already limits the dynamic range. Many engineers do not compress rhythms at all. So keep this light: it glues the two pairs into one wall. The palm-mute boom is the job of the dynamic band on the last TDR Nova. Add the Disruptor ADS only if the amp output still jumps. Stacked chug controls thin the low end.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
-            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">JST BG-Guitars (Clamp)</span></span>
+            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">JW BG-Guitars, Chug Slayer ON, Crush 2&ndash;3 dB GR</span></span>
             <span class="alt"><span class="alt__tag">SLATE</span><span class="alt__name">VM SD-3A, 1.5&ndash;2 dB on chugs</span></span>
           </div>
         </div>
@@ -366,62 +371,98 @@
             <button type="button" class="copy-btn" data-copy="guitars-rhy-soothe" aria-label="Copy soothe2 settings"></button>
           </div>
           <dl class="kv" id="guitars-rhy-soothe" data-copy-title="Slot 3 - soothe2">
-            <div class="kv__item"><dt>Low cut band</dt><dd>1.5&ndash;2.0 kHz</dd></div>
-            <div class="kv__item"><dt>Depth</dt><dd>2.0&ndash;3.0</dd></div>
+            <div class="kv__item"><dt>Range</dt><dd>Low cut band near 3.5 kHz, high cut band near 6.5 kHz, so it works on 3.5&ndash;6.5 kHz (starting point)</dd></div>
+            <div class="kv__item"><dt>Depth</dt><dd>Backed off. Raise it until it cuts a bit too much, then back off</dd></div>
             <div class="kv__item"><dt>Mode</dt><dd>Soft</dd></div>
             <div class="kv__item"><dt>Stereo mode</dt><dd>Left/right, stereo link low (starting point)</dd></div>
             <div class="kv__item"><dt>Sidechain</dt><dd>Off. This instance detects fizz in the guitars</dd></div>
           </dl>
-          <p class="rack__why">Removes 3.5&ndash;4.5 kHz amp fizz. The raised HPF protects 100&ndash;250 Hz chugs. The soothe2 manual: "Left/right mode, combined with a low link setting, usually works well on source material with hard-panned elements." A sidechain key here would make detection follow the vocal, not the fizz. For a vocal pocket, use a second instance (see <a href="#vocal-pocket">Vocal pocket</a>).</p>
+          <p class="rack__why">Tames 3.5&ndash;6.5 kHz amp fizz. The low cut band keeps it off the chugs and the vocal's core. The depth method is the manual's: "turn up the depth until you notice that soothe2 attenuates a bit too much. Then, back off the depth setting slightly." The soothe2 manual: "Left/right mode, combined with a low link setting, usually works well on source material with hard-panned elements." A sidechain key here would make detection follow the vocal, not the fizz. For a vocal pocket, use a second instance (see <a href="#vocal-pocket">Vocal pocket</a>).</p>
         </div>
       </li>
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">4</div>
         <div class="rack__body">
           <div class="rack__head">
-            <h4 class="rack__name">TDR Nova, snare duck (optional, bypassed)</h4>
-            <span class="chip">Tokyo Dawn</span>
-            <span class="tag">DYN EQ</span>
-            <button type="button" class="copy-btn" data-copy="guitars-rhy-snare-duck" aria-label="Copy TDR Nova snare duck settings"></button>
+            <h4 class="rack__name">JST EQ</h4>
+            <span class="chip">JST</span>
+            <span class="tag">EQ</span>
+            <button type="button" class="copy-btn" data-copy="guitars-rhy-eq" aria-label="Copy JST EQ settings"></button>
           </div>
-          <dl class="kv" id="guitars-rhy-snare-duck" data-copy-title="Slot 4 - TDR Nova snare duck (optional, bypassed)">
-            <div class="kv__item"><dt>Default state</dt><dd>Bypassed. Turn it on only if the snare gets lost in the wall</dd></div>
-            <div class="kv__item"><dt>Sidechain Input</dt><dd>EXT SC. Key = sc_snare on channels 3/4, Nova's native REAPER input. No pin remap</dd></div>
-            <div class="kv__item"><dt>Band 1</dt><dd>Near 200&ndash;220 Hz, dynamic cut (starting point)</dd></div>
-            <div class="kv__item"><dt>Band 2</dt><dd>Near 2.5&ndash;3 kHz, dynamic cut (starting point)</dd></div>
-            <div class="kv__item"><dt>Depth</dt><dd>1 dB GR to start, 2 dB at most</dd></div>
-            <div class="kv__item"><dt>Attack / Release</dt><dd>Medium attack, release by ear so the dip ends before the next chug (starting point)</dd></div>
+          <dl class="kv" id="guitars-rhy-eq" data-copy-title="Slot 4 - JST EQ">
+            <div class="kv__item"><dt>Peak (low mids)</dt><dd>-2 to -3.5 dB @ 180&ndash;280 Hz</dd></div>
+            <div class="kv__item"><dt>Peak (box)</dt><dd>-1.5 to -2.5 dB @ 450&ndash;600 Hz</dd></div>
+            <div class="kv__item"><dt>Peak (optional, wide)</dt><dd>+1.5 to +2.5 dB @ 2&ndash;2.8 kHz</dd></div>
+            <div class="kv__item"><dt>Low Pass (optional)</dt><dd>8.5&ndash;9.5 kHz. JST EQ has no documented slope control</dd></div>
+            <div class="kv__item"><dt>Fizz option</dt><dd>4 kHz, Filter Part Sustain, -3 dB</dd></div>
           </dl>
-          <p class="rack__why">Daniel Braunstein (Volumes) keys compressors on the guitars from a snare sidechain bus to duck the instruments' sustain. Christian Donaldson (Daath) keys a guitar bus compressor to the snare so the guitars dip "for a split second". Both use wideband compressors. The 210 Hz and 2.8 kHz bands are not from either source. They are a starting point. Under sung choruses, keyed motion reads as pumping, so stay at 1&ndash;2 dB.</p>
+          <p class="rack__why">The pass filters now live in each amp's Disruptor Digital EQ, so this EQ only shapes the summed wall. The low-mid and box cuts leave room for the bass top and the vocal body. The wide lift brings pick and string edge forward. A Sustain-only cut keeps the pick transient bright. Mark Mynett uses a similar frame: HPF about 85 Hz, LPF about 7.5 kHz.</p>
+          <div class="alts">
+            <span class="label alts__title">Alternatives</span>
+            <span class="alt"><span class="alt__tag">STOCK</span><span class="alt__name">ReaEQ</span></span>
+            <span class="alt"><span class="alt__tag">SLATE</span><span class="alt__name">VM FG-S</span></span>
+          </div>
         </div>
       </li>
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">5</div>
         <div class="rack__body">
           <div class="rack__head">
-            <h4 class="rack__name">JSTClip (optional)</h4>
+            <h4 class="rack__name">Sidewidener II</h4>
             <span class="chip">JST</span>
-            <span class="tag">CLIP</span>
-            <button type="button" class="copy-btn" data-copy="guitars-rhy-clip" aria-label="Copy JSTClip (optional) settings"></button>
+            <span class="tag">WIDTH</span>
+            <button type="button" class="copy-btn" data-copy="guitars-rhy-width" aria-label="Copy Sidewidener II settings"></button>
           </div>
-          <dl class="kv" id="guitars-rhy-clip" data-copy-title="Slot 5 - JSTClip (optional)">
-            <div class="kv__item"><dt>Gain</dt><dd>Set for 1&ndash;2 dB of clipping</dd></div>
-            <div class="kv__item"><dt>2x</dt><dd>Off</dd></div>
-            <div class="kv__item"><dt>Mix</dt><dd>100%</dd></div>
+          <dl class="kv" id="guitars-rhy-width" data-copy-title="Slot 5 - Sidewidener II">
+            <div class="kv__item"><dt>Amount</dt><dd>15&ndash;30%</dd></div>
+            <div class="kv__item"><dt>Mode</dt><dd>Midrange Pusher (starting point)</dd></div>
+            <div class="kv__item"><dt>Check</dt><dd>Correlation meter stays positive. Sum to mono and A/B</dd></div>
           </dl>
-          <p class="rack__why">Shaves pick chirps so the <code>master_bus</code> limiter does not react to them.</p>
-          <div class="alts">
-            <span class="label alts__title">Alternatives</span>
-            <span class="alt"><span class="alt__tag">OTHER</span><span class="alt__name">GClip</span></span>
+          <p class="rack__why">The JST product page calls it a "mono-compatible" widener and tips "Midrange Pusher on your guitars". Reasoning: the amp B pair sits at 80%, so a light widen pushes the wall out and leaves the center to the vocal. The product page does not document the amount control's scale, so treat 15&ndash;30% as a starting point.</p>
+        </div>
+      </li>
+      <li class="rack__slot">
+        <div class="rack__num" aria-hidden="true">6</div>
+        <div class="rack__body">
+          <div class="rack__head">
+            <h4 class="rack__name">TDR Nova, last (three instances in series)</h4>
+            <span class="chip">Tokyo Dawn</span>
+            <span class="tag">DYN EQ</span>
+            <button type="button" class="copy-btn" data-copy="guitars-rhy-nova" aria-label="Copy TDR Nova settings"></button>
           </div>
+          <dl class="kv" id="guitars-rhy-nova" data-copy-title="Slot 6 - TDR Nova (three instances)">
+            <div class="kv__item"><dt>6a: palm mutes</dt><dd>Process-Target Stereo, Sidechain Input INT SC. One band, 130&ndash;220 Hz, Threshold ON, SPLIT ON, 2&ndash;4 dB GR on palm mutes only. Fast attack (starting point)</dd></div>
+            <div class="kv__item"><dt>6b: mid-only dips</dt><dd>Process-Target Sum (mid only). Static bells, Threshold off: -1.5 to -2.5 dB @ 250&ndash;400 Hz and -1.5 to -3 dB @ 1.5&ndash;3 kHz</dd></div>
+            <div class="kv__item"><dt>6c: snare duck</dt><dd>Process-Target Stereo, Sidechain Input EXT SC. Key = sc_snare on channels 3/4, Nova's native REAPER input. No pin remap</dd></div>
+            <div class="kv__item"><dt>6c bands</dt><dd>Near 200&ndash;220 Hz and 2.5&ndash;3 kHz, dynamic cut, 1 dB GR to start, 2 dB at most (starting point)</dd></div>
+            <div class="kv__item"><dt>6c Attack / Release</dt><dd>Medium attack, release by ear so the dip ends before the next chug (starting point)</dd></div>
+          </dl>
+          <p class="rack__why">The Nova manual sets Process-Target and Sidechain Input per instance. Sum is "Mid" processing, and EXT SC drives every dynamic band from the key. So one instance cannot do all three jobs. The manual's own hint is to add "multiple instance of NOVA in series". Reasoning: the mid-only dips clear the center for the vocal and leave the hard-panned edges full. Daniel Braunstein (Volumes) keys compressors on the guitars from a snare sidechain bus. Christian Donaldson (Daath) keys a guitar bus compressor to the snare so the guitars dip "for a split second". The 210 Hz and 2.8 kHz duck bands are not from either source. Under sung choruses, keyed motion reads as pumping, so stay at 1&ndash;2 dB.</p>
         </div>
       </li>
     </ol>
+
+    <h3 id="rhythm-room">Rhythm room: fx_rhythm_room</h3>
+    <div class="settings">
+      <div class="settings__head">
+        <span class="label">gtr_rhy_bus send and fx_rhythm_room</span>
+        <button type="button" class="copy-btn" data-copy="guitars-rhy-room" aria-label="Copy rhythm room settings"></button>
+      </div>
+      <div class="settings__body">
+        <dl class="kv" id="guitars-rhy-room" data-copy-title="gtr_rhy_bus send and fx_rhythm_room">
+          <div class="kv__item"><dt>Send</dt><dd>gtr_rhy_bus post-fader, -12 dB &rarr; fx_rhythm_room</dd></div>
+          <div class="kv__item"><dt>Decay</dt><dd>Short room, 0.2&ndash;0.4 s</dd></div>
+          <div class="kv__item"><dt>Return HPF</dt><dd>200 Hz</dd></div>
+          <div class="kv__item"><dt>Return LPF</dt><dd>4&ndash;5 kHz</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p>Reasoning: a short, band-limited room glues the two pairs into one space without a tail. The filters keep it off the chug lows and the vocal's air.</p>
     <div class="callout callout--danger" role="note">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div class="callout__body">
-        <span class="callout__title">Zero reverb or delay on rhythms</span>
-        <p>Amp-sim reverb on hard-panned rhythms smears phase across the center. It masks the snare and the lead vocal. Turn it off in the amp and send nothing.</p>
+        <span class="callout__title">No amp reverb or delay on rhythms</span>
+        <p>Amp-sim reverb on hard-panned rhythms smears phase across the center. It masks the snare and the lead vocal. Turn it off in the amp. The only space is the short, filtered <code>fx_rhythm_room</code> send above. No other sends.</p>
       </div>
     </div>
 
@@ -572,7 +613,7 @@
 
   <section class="section">
     <h2 id="cleans">Cleans, octave &amp; ambient</h2>
-    <p>The template pans <code>gtr_cln_l</code> at <code>65% L</code>. The <code>gtr_oct</code> folder holds a doubled melody pair at <code>70% L/R</code> (<a href="#octave-melody">Octave melody pair</a>). The wide pan clears the vocal pocket in quiet verses, where cleans play under the sung line. The <code>instrument_bus</code> duck covers this bus, so it has no key of its own. The hall gives them space.</p>
+    <p>The template pans <code>gtr_cln_l</code> at <code>65% L</code>. The <code>gtr_oct</code> folder holds a doubled melody pair (<a href="#octave-melody">Octave melody pair</a>). The wide pan clears the vocal pocket in quiet verses, where cleans play under the sung line. The <code>instrument_bus</code> duck covers this bus, so it has no key of its own. The hall gives them space.</p>
 
     <h3 id="clean-chain">gtr_mel_bus chain</h3>
     <ol class="rack">
@@ -646,9 +687,10 @@
       </div>
       <div class="settings__body">
         <dl class="kv" id="guitars-octave-pair" data-copy-title="gtr_oct pair">
-          <div class="kv__item"><dt>Folder</dt><dd>gtr_oct in gtr_mel_bus, no pan</dd></div>
-          <div class="kv__item"><dt>gtr_oct_l</dt><dd>70% L, width 0</dd></div>
-          <div class="kv__item"><dt>gtr_oct_r</dt><dd>70% R, width 0</dd></div>
+          <div class="kv__item"><dt>Folder</dt><dd>gtr_oct in gtr_mel_bus, no pan, stereo pan mode, width 0. It sums the two takes after its plugins</dd></div>
+          <div class="kv__item"><dt>gtr_oct_l</dt><dd>100% L, width 0</dd></div>
+          <div class="kv__item"><dt>gtr_oct_r</dt><dd>100% R, width 0</dd></div>
+          <div class="kv__item"><dt>Sends</dt><dd>gtr_oct post-fader &rarr; fx_hall -16 dB, fx_inst_dly -14 dB</dd></div>
           <div class="kv__item"><dt>Takes</dt><dd>Two real takes, tight timing</dd></div>
           <div class="kv__item"><dt>Tone</dt><dd>Amp sim on each side, same tone on both, tone by ear</dd></div>
           <div class="kv__item"><dt>Gain</dt><dd>Less than the rhythms, so the notes ring</dd></div>
@@ -675,24 +717,24 @@
           <tr><th scope="col">Problem</th><th scope="col">Fix</th><th scope="col">Tool</th></tr>
         </thead>
         <tbody>
-          <tr><td>Palm mutes boom and pump <code>print_bus</code></td><td>Chug Slayer ON first. Target <code>2&ndash;3 dB GR</code>. Only if needed: the Disruptor ADS, then the <code>130&ndash;140 Hz</code> dynamic band.</td><td>JW BG-Guitars / JST EQ</td></tr>
+          <tr><td>Palm mutes boom and pump <code>print_bus</code></td><td>Nova palm-mute band first: <code>130&ndash;220 Hz</code>, <code>2&ndash;4 dB</code> on palm mutes only. Only if needed: the Disruptor ADS.</td><td>TDR Nova (slot 6a)</td></tr>
           <tr><td>Lead vocal disappears in the riffs</td><td>Default: the <code>instrument_bus</code> duck keyed from <code>sc_spotlight</code>. Upgrade: a second soothe2 instance on <code>gtr_rhy_bus</code>.</td><td>TDR Nova / soothe2</td></tr>
           <tr><td>Quad rhythms sound washy</td><td>Drop to a double. Or pull the second pair to <code>85%</code> and lower.</td><td>Tracking / pan</td></tr>
           <tr><td>Low string sounds sharp on chugs</td><td>Retune the low string about 15 cents flat for those sections.</td><td>Tracking</td></tr>
-          <tr><td>Amp fizz at 3.5&ndash;4.5 kHz</td><td>Low cut band <code>1.5&ndash;2.0 kHz</code>, Depth <code>2.0&ndash;3.0</code>, Soft.</td><td>soothe2</td></tr>
+          <tr><td>Amp fizz at 3.5&ndash;6.5 kHz</td><td>Low cut band near <code>3.5 kHz</code>, high cut band near <code>6.5 kHz</code>. Depth backed off, Soft.</td><td>soothe2</td></tr>
           <tr><td>Fizz cut dulls the pick</td><td>Cut <code>-3 dB @ 4 kHz</code> with Filter Part set to Sustain.</td><td>JST EQ</td></tr>
           <tr><td>Static cab whistle (for example 3.2 kHz)</td><td>Switch soothe2 to Hard mode on that bus.</td><td>soothe2</td></tr>
           <tr><td>Guitars sound flat and plastic</td><td>Depth is above <code>3.5</code>. Pull it back.</td><td>soothe2</td></tr>
           <tr><td>Low end flubs in Drop G</td><td>Zero-drive boost, level high. Keep amp bass lean.</td><td>Amp front end</td></tr>
-          <tr><td>Rhythms blur and mask the snare</td><td>Amp-sim reverb OFF. No sends on rhythms.</td><td>Amp sim</td></tr>
+          <tr><td>Rhythms blur and mask the snare</td><td>Amp-sim reverb OFF. Only the <code>fx_rhythm_room</code> send, <code>-12 dB</code>, short and filtered. Engage the Nova snare duck (slot 6c).</td><td>Amp sim / TDR Nova</td></tr>
           <tr><td>Lead bends ice-pick</td><td>Low cut band <code>600 Hz&ndash;1.0 kHz</code>, Depth <code>2.0&ndash;3.5</code>.</td><td>soothe2</td></tr>
-          <tr><td>Amp blend sounds hollow or thin in the low mids</td><td>Flip amp B's polarity. Nudge amp B by single samples. Raise amp B's high pass.</td><td>Disruptor cab Invert Polarity / JST EQ</td></tr>
-          <tr><td>Tone gets fizzy or harsh when amp B comes up</td><td>Amp B is too loud. Pull it back <code>2&ndash;3 dB</code>. Add an amp B low pass at <code>6&ndash;8 kHz</code>.</td><td>Fader / JST EQ</td></tr>
+          <tr><td>Amp blend sounds hollow or thin in the low mids</td><td>Check polarity per side, main against stringy. Nudge amp B by single samples. Raise amp B's high pass toward <code>200 Hz</code>.</td><td>Disruptor cab Invert Polarity / Digital EQ</td></tr>
+          <tr><td>Tone gets fizzy or harsh when amp B comes up</td><td>Amp B is too loud. Pull it back <code>2&ndash;3 dB</code>. Check its low pass sits at <code>6.2&ndash;6.8 kHz</code>.</td><td>Fader / Disruptor Digital EQ</td></tr>
           <tr><td>You hear two amps, not one guitar</td><td>Lower amp B. Move its gain closer to amp A.</td><td>Fader / amp B</td></tr>
           <tr><td>Noise or tails between chugs</td><td>Gate once on the DIs. Bypass the gates inside the sims.</td><td>kHs Gate</td></tr>
           <tr><td>Picks spike on amp B only</td><td><code>1&ndash;2 dB</code> of light compression on amp B.</td><td>Compressor on amp B</td></tr>
-          <tr><td>Low end gets muddy or phasey with amp B</td><td>Amp B carries lows. High-pass it at <code>200&ndash;300 Hz</code>. Amp A owns the lows.</td><td>JST EQ</td></tr>
-          <tr><td>Rhythm image collapses to the center</td><td>The amp sim is in mono input mode. Set Disruptor Input to stereo, or turn on the Stereo switch. Center the cab pans.</td><td>Amp sim</td></tr>
+          <tr><td>Low end gets muddy or phasey with amp B</td><td>Amp B carries lows. High-pass it at <code>160&ndash;200 Hz</code>. Amp A owns the lows.</td><td>Disruptor Digital EQ</td></tr>
+          <tr><td>Rhythm image collapses to the center</td><td>Check the amp track pans: amp A <code>100% L/R</code>, amp B <code>80% L/R</code>. Check each DI sends only to its own side. Center the cab pans.</td><td>Amp sim</td></tr>
           <tr><td>Blend changed after a preset tweak</td><td>Latency or IR changed. Redo the polarity and sample check.</td><td>Disruptor cab Invert Polarity</td></tr>
           <tr><td>Clean parts mask the vocal</td><td>Peak cut <code>-2 dB @ 1.5&ndash;2.5 kHz</code>. Check the <code>instrument_bus</code> duck is on.</td><td>JST EQ</td></tr>
         </tbody>
@@ -707,7 +749,7 @@
       <li>Modern Metal Mixing Plugin Deep Dive: 1.3, 1.4, 1.6, 3.1&ndash;3.5, 4.3, 4.4.</li>
       <li>JST &amp; JW Modern Metal Mixing Guide: 2A BG-Guitars, 3A Chug Slayer, 3D Sky Box, 4A JST EQ, 5.</li>
       <li>Slate Digital Modern Metal Mix Guide: Repeater, VTM (Section 4), recipe 7.</li>
-      <li>Toneforge Disruptor manual, Joey Sturgis Tones (vendor). Input button, Martyr, Replica, Protomech, Fuel Injected Overdrive, Cab (pan, Invert Polarity), Autonomous Dynamic System.</li>
+      <li>Toneforge Disruptor manual, Joey Sturgis Tones (vendor). Input button, Input knob, DI Match, Martyr, Replica, Protomech, Fuel Injected Overdrive, Cab (pan, Invert Polarity), Mic section, Digital EQ filter slopes, Autonomous Dynamic System.</li>
       <li>soothe2 manual, oeksound (vendor). Soft/hard mode, stereo section, sidechain.</li>
       <li>Making Modern Metal Part 3, Mark Mynett, Sound On Sound, 2018.</li>
       <li>Adam D: Perfecting Rhythm Guitars, URM Academy podcast.</li>
@@ -722,9 +764,11 @@
       <li>Snapins docs, Kilohearts (vendor). Channel Mixer, Gate.</li>
       <li>Daniel Braunstein, Volumes session: guitars and bass keyed from a snare sidechain bus, Nail The Mix.</li>
       <li>Christian Donaldson, Daath session: guitar bus compressor keyed to the snare, Nail The Mix.</li>
-      <li>TDR Nova manual, Tokyo Dawn Labs (vendor). External sidechain in REAPER on channels 3/4.</li>
+      <li>TDR Nova manual, Tokyo Dawn Labs (vendor). External sidechain in REAPER on channels 3/4, Process-Target (Sum = mid), SPLIT.</li>
+      <li>Revival, Slate Digital support (vendor). Shimmer and Thickness.</li>
+      <li>Sidewidener II product page, Joey Sturgis Tones (vendor). Modes, mono compatibility.</li>
       <li>Virtual Tape Machines manual, Slate Digital (vendor). Tape speed, Noise Reduction.</li>
-      <li>JST BG-Guitars and JST EQ manuals, Joey Sturgis Tones (vendor). Threshold, Comp, Processing Mode.</li>
+      <li>JST BG-Guitars and JST EQ manuals, Joey Sturgis Tones (vendor). Mode, Threshold, Comp, Processing Mode.</li>
       <li>Archetype Nolly, Gojira and Petrucci and Fortin Nameless Suite manuals, Neural DSP (vendor). Stereo switch.</li>
     </ol>
   </footer>

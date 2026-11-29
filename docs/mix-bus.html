@@ -132,7 +132,7 @@
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
       <div class="callout__body">
         <span class="callout__title">Not on this bus</span>
-        <p>No wall glue: FG-Grey here only tames the snare, and BG-Mix glues the sum on <code>print_bus</code>. No saturation: VCC / Coffee color the sum. No clipper or limiter: GClip runs on <code>drum_bus</code> and the print bus. No tone EQ: the Slot 2 Nova is a high-pass only, and Max #1 tilts the whole mix. No widener. Each one would double a print-bus stage. The parallel crush lives on <a href="#instruments-crushed"><code>instruments_crushed</code></a>, outside this bus.</p>
+        <p>No wall glue: FG-Grey here only tames the snare, and BG-Mix glues the sum on <code>print_bus</code>. No saturation: VCC / Coffee color the sum. No clipper or limiter: GClip runs on <code>drum_bus</code> and the print bus. No tone EQ: the Slot 2 Nova is a high-pass only, and Max #1 tilts the whole mix. No widener. Each one would double a print-bus stage. The parallel crush lives on <a href="#fx-melodic-crushed"><code>fx_melodic_crushed</code></a>, outside this bus.</p>
       </div>
     </div>
     <div class="callout callout--info" role="note">
@@ -145,10 +145,10 @@
   </section>
 
   <section class="section">
-    <h2 id="instruments-crushed">instruments_crushed: parallel crush bus</h2>
-    <p>A New York (parallel) compression bus for the instruments. It sits in <code>print_bus</code>, directly above <code>instrument_bus</code>. It is a plain track, not a folder. Its parent send feeds <code>print_bus</code>.</p>
-    <p>It gets post-fader sends at <code>0 dB</code>, audio <code>1/2</code> only, from <code>bass_bus</code>, <code>gtr_rhy_bus</code>, <code>gtr_ld_bus</code> and <code>orch_syn_bus</code>. No send from <code>drum_bus</code>, <code>gtr_mel_bus</code>, <code>sfx_bus</code> or the vocals. The template script adds the track and the four sends. See <a href="routing.html#folders">Routing</a>.</p>
-    <p>Blend it in low under <code>instrument_bus</code> for extra beef and warmth. (reasoning) Raise its fader until you feel it more than hear it. Then stop.</p>
+    <h2 id="fx-melodic-crushed">fx_melodic_crushed: parallel crush bus</h2>
+    <p>A New York (parallel) compression bus for the instruments. It sits in <code>print_bus</code>, directly above <code>instrument_bus</code>. It is a plain 4-channel track, not a folder. Its parent send feeds <code>print_bus</code>, audio <code>1/2</code> only. Up to template v1.6 it was named <code>instruments_crushed</code>.</p>
+    <p>It gets post-fader sends at <code>0 dB</code>, audio <code>1/2</code> only, from <code>bass_bus</code>, <code>gtr_rhy_bus</code>, <code>gtr_ld_bus</code> and <code>orch_syn_bus</code>. No send from <code>drum_bus</code>, <code>gtr_mel_bus</code>, <code>sfx_bus</code> or the vocals. <code>sc_spotlight</code> sends its key post-fader at <code>0 dB</code> into <code>3/4</code>. The template script adds the track, the four sends and the key. See <a href="routing.html#folders">Routing</a>.</p>
+    <p>Blend it in low under <code>instrument_bus</code> for extra beef and warmth. (reasoning) The template starts its fader at <code>-3 dB</code>. Raise or lower it until you feel it more than hear it. Then stop.</p>
     <ol class="rack">
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">1</div>
@@ -157,9 +157,9 @@
             <h4 class="rack__name">Ozone 9 Imager</h4>
             <span class="chip">iZotope</span>
             <span class="tag">WIDTH</span>
-            <button type="button" class="copy-btn" data-copy="ic-1" aria-label="Copy instruments_crushed Slot 1 settings"></button>
+            <button type="button" class="copy-btn" data-copy="ic-1" aria-label="Copy fx_melodic_crushed Slot 1 settings"></button>
           </div>
-          <dl class="kv" id="ic-1" data-copy-title="instruments_crushed Slot 1 - Ozone 9 Imager">
+          <dl class="kv" id="ic-1" data-copy-title="fx_melodic_crushed Slot 1 - Ozone 9 Imager">
             <div class="kv__item"><dt>Role</dt><dd>Low-end mono check</dd></div>
             <div class="kv__item"><dt>Settings</dt><dd>Same idea as <code>instrument_bus</code> Slot 1</dd></div>
           </dl>
@@ -173,9 +173,9 @@
             <h4 class="rack__name">TDR Nova</h4>
             <span class="chip">Tokyo Dawn</span>
             <span class="tag">EQ</span>
-            <button type="button" class="copy-btn" data-copy="ic-2" aria-label="Copy instruments_crushed Slot 2 settings"></button>
+            <button type="button" class="copy-btn" data-copy="ic-2" aria-label="Copy fx_melodic_crushed Slot 2 settings"></button>
           </div>
-          <dl class="kv" id="ic-2" data-copy-title="instruments_crushed Slot 2 - TDR Nova">
+          <dl class="kv" id="ic-2" data-copy-title="fx_melodic_crushed Slot 2 - TDR Nova">
             <div class="kv__item"><dt>Role</dt><dd>Tone shaping and cleanup of the crushed signal</dd></div>
             <div class="kv__item"><dt>Settings</dt><dd>By ear</dd></div>
           </dl>
@@ -188,9 +188,9 @@
             <h4 class="rack__name">Sidewidener II</h4>
             <span class="chip">JST</span>
             <span class="tag">WIDTH</span>
-            <button type="button" class="copy-btn" data-copy="ic-3" aria-label="Copy instruments_crushed Slot 3 settings"></button>
+            <button type="button" class="copy-btn" data-copy="ic-3" aria-label="Copy fx_melodic_crushed Slot 3 settings"></button>
           </div>
-          <dl class="kv" id="ic-3" data-copy-title="instruments_crushed Slot 3 - Sidewidener II">
+          <dl class="kv" id="ic-3" data-copy-title="fx_melodic_crushed Slot 3 - Sidewidener II">
             <div class="kv__item"><dt>Role</dt><dd>Width</dd></div>
             <div class="kv__item"><dt>Mode and width</dt><dd>By ear</dd></div>
           </dl>
@@ -204,9 +204,9 @@
             <h4 class="rack__name">kHs Gain</h4>
             <span class="chip">Kilohearts</span>
             <span class="tag">GAIN</span>
-            <button type="button" class="copy-btn" data-copy="ic-4" aria-label="Copy instruments_crushed Slot 4 settings"></button>
+            <button type="button" class="copy-btn" data-copy="ic-4" aria-label="Copy fx_melodic_crushed Slot 4 settings"></button>
           </div>
-          <dl class="kv" id="ic-4" data-copy-title="instruments_crushed Slot 4 - kHs Gain">
+          <dl class="kv" id="ic-4" data-copy-title="fx_melodic_crushed Slot 4 - kHs Gain">
             <div class="kv__item"><dt>Role</dt><dd>Blend or trim level</dd></div>
             <div class="kv__item"><dt>Level</dt><dd>By ear</dd></div>
           </dl>
@@ -219,9 +219,9 @@
             <h4 class="rack__name">JW BG-Mix</h4>
             <span class="chip">JST</span>
             <span class="tag">COMP</span>
-            <button type="button" class="copy-btn" data-copy="ic-5" aria-label="Copy instruments_crushed Slot 5 settings"></button>
+            <button type="button" class="copy-btn" data-copy="ic-5" aria-label="Copy fx_melodic_crushed Slot 5 settings"></button>
           </div>
-          <dl class="kv" id="ic-5" data-copy-title="instruments_crushed Slot 5 - JW BG-Mix">
+          <dl class="kv" id="ic-5" data-copy-title="fx_melodic_crushed Slot 5 - JW BG-Mix">
             <div class="kv__item"><dt>Role</dt><dd>The crush</dd></div>
             <div class="kv__item"><dt>Gain reduction</dt><dd>Crushed hard, heavy GR, by ear</dd></div>
           </dl>
@@ -416,8 +416,8 @@
       <li><div><span class="steps__title">Push Max #2</span><p>Raise Maximize to <code class="val-warn">2.5&ndash;4.5 dB GR</code>. Threshold (ceiling) <code class="val-danger">-2.5 dB</code>.</p></div></li>
       <li><div><span class="steps__title">Check true peak</span><p>Put FG-X 2 after Max #2 as a meter. Leave its FG-Comp and FG-Level off <span class="chip">unverified</span>. Max true peak must read <code class="val-danger">-2.0 dBTP</code> or lower for streaming. If it reads higher, lower the Max #2 Threshold. A CD or download master may use <code>-1.0 dBTP</code>.</p></div></li>
       <li><div><span class="steps__title">Print the main master</span><p>Read <code>-8.5 to -7.5 LUFS</code> integrated.</p></div></li>
-      <li><div><span class="steps__title">Print the instrumental</span><p>Mute <code>vocal_master</code>. Bypass the <code>sc_spotlight</code> duck (<code>instrument_bus</code> Slot 4) and the ducks on <code>fx_inst_plate</code> and <code>fx_inst_dly</code>. Leave <code>instruments_crushed</code> on.</p></div></li>
-      <li><div><span class="steps__title">Print the acapella</span><p>Render the vocal branch alone. Mute <code>instrument_bus</code> and <code>instruments_crushed</code>.</p></div></li>
+      <li><div><span class="steps__title">Print the instrumental</span><p>Mute <code>vocal_master</code>. Bypass the <code>sc_spotlight</code> duck (<code>instrument_bus</code> Slot 4) and the ducks on <code>fx_inst_plate</code> and <code>fx_inst_dly</code>. Leave <code>fx_melodic_crushed</code> on.</p></div></li>
+      <li><div><span class="steps__title">Print the acapella</span><p>Render the vocal branch alone. Mute <code>instrument_bus</code> and <code>fx_melodic_crushed</code>.</p></div></li>
     </ol>
   </section>
 
@@ -485,7 +485,7 @@
           <tr><td>Master is too quiet</td><td>Push Max #2 to <code>2.5&ndash;4.5 dB GR</code>. Do not exceed it.</td><td>JST Maximizer #2</td></tr>
           <tr><td>Mix sounds small, not loud</td><td>Check BG-Mix GR. Stay inside <code>1.0&ndash;2.5 dB</code>, never over <code>3 dB</code>.</td><td>JST BG-Mix</td></tr>
           <tr><td>FG-Grey on <code>instrument_bus</code> moves between snare hits</td><td>Raise its Threshold until the needle rests between hits.</td><td>VBC FG-Grey</td></tr>
-          <tr><td>Vocal pocket closes after adding the crush bus</td><td>Lower the <code>instruments_crushed</code> fader first.</td><td><a href="#instruments-crushed">instruments_crushed</a></td></tr>
+          <tr><td>Vocal pocket closes after adding the crush bus</td><td>Lower the <code>fx_melodic_crushed</code> fader first.</td><td><a href="#fx-melodic-crushed">fx_melodic_crushed</a></td></tr>
           <tr><td>Master distorts after upload</td><td>Lower Max #2 Threshold until true peak reads <code>-2.0 dBTP</code> or lower. Only a CD or download file may use <code>-1.0 dBTP</code>.</td><td>JST Maximizer #2 / FG-X 2 meter</td></tr>
           <tr><td>Master sounds quieter than the references on Spotify</td><td>Normalization turns both down to <code>-14 LUFS</code>. Compare punch, not level. Do not push past <code>-7.5 LUFS</code>.</td><td>FG-X 2 meter</td></tr>
           <tr><td>Lead vocal buried in the guitar wall</td><td>Deepen the Nova duck to <code>-2.5 dB</code>. Still buried: add the guitar vocal pocket.</td><td>TDR Nova / <a href="guitars.html#vocal-pocket">soothe2</a></td></tr>

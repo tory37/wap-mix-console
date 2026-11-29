@@ -1,5 +1,5 @@
 -- @description WAP: build mix template (tracks, folders, routing, names, colors; no plugins)
--- @version 1.6
+-- @version 1.7
 -- @about Builds the WAP Mix Console template in the current project. Pure REAPER API. Edit the TEMPLATE table to change the layout.
 --   On a project that already holds template tracks, it updates them in place and asks before each change.
 
@@ -48,10 +48,12 @@ local INDIGO     = 0x4000ff
 local INDIGO_BUS = 0x3000c0
 local VIOLET     = 0xbf00ff
 local VIOLET_BUS = 0x9000c0
+local CRUSHED_RUST = 0xc04000
 
 -- A folder track takes its group's bus shade.
 local GROUP_COLORS = {
   white   = { track = WHITE,     bus = WHITE },
+  crushed = { track = CRUSHED_RUST, bus = CRUSHED_RUST },
   drums   = { track = RED,       bus = RED_BUS },
   bass    = { track = ORANGE,    bus = ORANGE_BUS },
   guitars = { track = YELLOW,    bus = YELLOW_BUS },
@@ -67,12 +69,21 @@ local GGD_OUT_DB = -10  -- reference project: every GGD output send sits at -10 
 local FX_SEND_DB = -12  -- starting point for creative sends; ride to taste
 local SNARE_PLATE_DB = -12
 local TOM_PLATE_DB = -10
-local CRUSH_RETURN_DB = -16  -- guide: blend crush under the dry kit, start -14 to -18 dB
+local CRUSH_RETURN_DB = -13  -- reference project; the guide starts the drum crush at -14 to -18 dB
+local MELODIC_CRUSH_DB = -3
+local AMP_B_BLEND_DB = -8  -- amp B folder under the amp A pair
+local ORCH_STR_DB = -14
+local OCT_HALL_DB = -16
+local OCT_DELAY_DB = -14
+local AMB_HALL_DB = -14
+local VOX_LD_HALL_DB = -16
+local AMP_B_PAN = 0.8
 local SILENT_DB = -math.huge  -- send at -inf: silent until automated
 
 local function ggd_out(to, src) return { to = to, mode = "pre", db = GGD_OUT_DB, src = src } end
 local function key_feed(hub) return { to = hub, mode = "pre", db = 0 } end
 local function key_out(target, dst) return { to = target, mode = "pre", db = 0, dst = dst or "3/4" } end
+local function post_key_out(target) return { to = target, mode = "post", db = 0, dst = "3/4" } end
 local function fx_send(ret, db) return { to = ret, mode = "post", db = db or FX_SEND_DB } end
 
 local TEMPLATE = {
@@ -80,7 +91,7 @@ local TEMPLATE = {
   { level = 0, name = "master_bus",      group = "white" },
   { level = 1, name = "print_bus",       group = "white" },
   -- Parallel crush bus, blended low under instrument_bus. Fed by bass_bus, gtr_rhy_bus, gtr_ld_bus, orch_syn_bus.
-  { level = 2, name = "instruments_crushed", group = "white" },
+  { level = 2, name = "fx_melodic_crushed", group = "crushed", channels = 4, volume_db = MELODIC_CRUSH_DB },
   { level = 2, name = "instrument_bus",  group = "white", channels = 4 },
 
   { level = 3, name = "drum_bus",        group = "drums" },
@@ -118,45 +129,56 @@ local TEMPLATE = {
       ggd_out("room_mono",  "27/28"), ggd_out("room_close", "29/30"), ggd_out("room_far", "31/32"),
   } },
 
-  { level = 3, name = "bass_bus",        group = "bass", sends = { { to = "instruments_crushed" } } },
+  { level = 3, name = "bass_bus",        group = "bass", sends = { { to = "fx_melodic_crushed" } } },
   -- width 0 sums each band to mono after its plugins (backstop for the chanmix2 sum).
-  { level = 4, name = "bass_low",        group = "bass", channels = 4, pan = 0, width = 0 },
-  { level = 4, name = "bass_high",       group = "bass" },
+  { level = 4, name = "bass_low",        group = "bass", channels = 4, pan = 0, width = 0, parent_send = false,
+    sends = { { to = "bass_bus" } } },
+  { level = 4, name = "bass_high",       group = "bass", channels = 4, parent_send = false,
+    sends = { { to = "bass_bus" } } },
   { level = 4, name = "bass_di",         group = "bass", parent_send = false, sends = {
       { to = "bass_low" }, { to = "bass_high" },
   } },
 
-  -- Amp blend: both DIs sum into gtr_rhy_pitch (pitch shifter), which feeds amp A and amp B by equal sends.
+  { level = 3, name = "fx_rhythm_room",  group = "fx", channels = 4 },
+  -- Amp blend: each DI feeds its side of amp A and amp B by equal sends.
   -- Parent send off, so the dry DIs never reach gtr_rhy_bus. Keys: sc_snare on 3/4, sc_spotlight on 5/6.
-  -- The crush send carries audio 1/2 only (src default), never the keys on 3-6.
-  { level = 3, name = "gtr_rhy_bus",     group = "guitars", channels = 6, sends = { { to = "instruments_crushed" } } },
-  { level = 4, name = "gtr_rhy_pitch",   group = "guitars", parent_send = false, sends = {
-      { to = "gtr_rhy_amp_a" }, { to = "gtr_rhy_amp_b" },
+  -- The crush and room sends carry audio 1/2 only (src default), never the keys on 3-6.
+  { level = 3, name = "gtr_rhy_bus",     group = "guitars", channels = 6, sends = {
+      { to = "fx_melodic_crushed" }, fx_send("fx_rhythm_room"),
   } },
-  { level = 5, name = "gtr_rhy_l",       group = "guitars", pan = -1, width = 0 },
-  { level = 5, name = "gtr_rhy_r",       group = "guitars", pan = 1,  width = 0 },
-  { level = 4, name = "gtr_rhy_amp_a",   group = "guitars" },  -- main stereo amp sim
-  { level = 4, name = "gtr_rhy_amp_b",   group = "guitars" },  -- clarity amp, blended under amp A
+  { level = 4, name = "gtr_rhy_di_l",    group = "guitars", parent_send = false, sends = {
+      { to = "gtr_rhy_amp_a_l" }, { to = "gtr_rhy_amp_b_l" },
+  } },
+  { level = 4, name = "gtr_rhy_di_r",    group = "guitars", parent_send = false, sends = {
+      { to = "gtr_rhy_amp_a_r" }, { to = "gtr_rhy_amp_b_r" },
+  } },
+  -- Amp A: the main pair, Disruptor on Protomech.
+  { level = 4, name = "gtr_rhy_amp_a_l", group = "guitars", channels = 4, pan = -1 },
+  { level = 4, name = "gtr_rhy_amp_a_r", group = "guitars", channels = 4, pan = 1 },
+  -- Amp B: the stringy pair, Disruptor on Replica, blended under amp A.
+  { level = 4, name = "gtr_rhy_amp_b",   group = "guitars", volume_db = AMP_B_BLEND_DB },
+  { level = 5, name = "gtr_rhy_amp_b_l", group = "guitars", pan = -AMP_B_PAN },
+  { level = 5, name = "gtr_rhy_amp_b_r", group = "guitars", pan = AMP_B_PAN },
   -- No spotlight key: only the lead vocal and the main scream duck the bed.
   { level = 3, name = "gtr_ld_bus",      group = "guitars", sends = {
       fx_send("fx_inst_plate"), fx_send("fx_inst_dly"),
-      { to = "instruments_crushed" },
+      { to = "fx_melodic_crushed" },
   } },
-  { level = 4, name = "gtr_ld",          group = "guitars", pan = -0.1, width = 0 },
+  { level = 4, name = "gtr_ld",        group = "guitars", pan = -0.1, width = 0 },
   { level = 4, name = "gtr_ld_harm",     group = "guitars", pan = 0.4,  width = 0 },
   { level = 3, name = "gtr_mel_bus",     group = "guitars", sends = { fx_send("fx_hall") } },
   { level = 4, name = "gtr_cln_l",       group = "guitars", pan = -0.65, width = 0 },
-  -- Doubled melody pair: two real takes, wide but not hard, so the rhythm wall keeps 100% L/R.
-  -- width = 1 resets an old mono gtr_oct track, so the folder never sums its two sides.
-  { level = 4, name = "gtr_oct",         group = "guitars", width = 1 },
-  { level = 5, name = "gtr_oct_l",       group = "guitars", pan = -0.7,  width = 0 },
-  { level = 5, name = "gtr_oct_r",       group = "guitars", pan = 0.7,   width = 0 },
-  { level = 4, name = "gtr_amb",         group = "guitars" },
+  -- Doubled melody pair: two real takes, hard panned. width 0 on gtr_oct sums them after its plugins.
+  { level = 4, name = "gtr_oct",         group = "guitars", width = 0, sends = {
+      fx_send("fx_hall", OCT_HALL_DB), fx_send("fx_inst_dly", OCT_DELAY_DB),
+  } },
+  { level = 5, name = "gtr_oct_l",       group = "guitars", pan = -1, width = 0 },
+  { level = 5, name = "gtr_oct_r",       group = "guitars", pan = 1,  width = 0 },
+  { level = 4, name = "gtr_amb",         group = "guitars", sends = { { to = "fx_hall", mode = "pre", db = AMB_HALL_DB } } },
 
   -- WAP writes strings only. The synths share this bus.
-  { level = 3, name = "orch_syn_bus",    group = "orch", channels = 4, sends = { { to = "instruments_crushed" } } },
-  { level = 4, name = "orch_str_vln",    group = "orch",  sends = { fx_send("fx_hall") } },
-  { level = 4, name = "orch_str_vc",     group = "orch",  sends = { fx_send("fx_hall") } },
+  { level = 3, name = "orch_syn_bus",    group = "orch", channels = 4, sends = { { to = "fx_melodic_crushed" } } },
+  { level = 4, name = "orch_str",        group = "orch",  channels = 4, volume_db = ORCH_STR_DB, sends = { fx_send("fx_hall") } },
   { level = 4, name = "syn_pad",        group = "synth", sends = { fx_send("fx_hall") } },
   { level = 4, name = "syn_ld",          group = "synth", sends = { fx_send("fx_inst_dly", SILENT_DB) } },  -- automated throws
   { level = 4, name = "syn_arp",         group = "synth", sends = { fx_send("fx_inst_dly") } },
@@ -177,10 +199,9 @@ local TEMPLATE = {
 
   -- Every vocal send lands inside this folder, so muting it leaves no vocal tails.
   { level = 2, name = "vocal_master",    group = "white" },
-  -- Slap and delay throws on the bus reach the screams too. The plate sits on the lead and its double only.
+  -- Slap, delay and hall sends on the bus reach the screams too. The plate sits on the lead and its double only.
   { level = 3, name = "vox_ld_bus",      group = "vocals", sends = {
-      fx_send("fx_vox_slap"),
-      fx_send("fx_vox_dly", SILENT_DB),  -- automated throws
+      fx_send("fx_vox_slap"), fx_send("fx_vox_dly"), fx_send("fx_vox_hall", VOX_LD_HALL_DB),
   } },
   -- Only the lead and the main scream key the spotlight, so doubles never deepen the duck.
   { level = 4, name = "vox_ld",          group = "vocals", sends = { key_feed("sc_spotlight"), fx_send("fx_vox_plate") } },
@@ -211,10 +232,10 @@ local TEMPLATE = {
       key_out("bass_low"), key_out("syn_sub"), key_out("sfx_subdrop"), key_out("syn_bass"),
   } },
   { level = 0, name = "sc_snare",        group = "hub", parent_send = false, sends = {
-      key_out("gtr_rhy_bus"), key_out("orch_syn_bus"),
+      key_out("gtr_rhy_bus"), key_out("orch_syn_bus"), post_key_out("bass_high"),
   } },
   { level = 0, name = "sc_spotlight",    group = "hub", parent_send = false, sends = {
-      key_out("instrument_bus"), key_out("fx_inst_plate"), key_out("fx_inst_dly"),
+      key_out("instrument_bus"), key_out("fx_inst_plate"), key_out("fx_inst_dly"), post_key_out("fx_melodic_crushed"),
       key_out("fx_vox_plate"), key_out("fx_vox_dly"), key_out("fx_vox_hall"),
       key_out("gtr_rhy_bus", "5/6"),  -- 3/4 already carries the sc_snare key
   } },
@@ -223,12 +244,22 @@ local TEMPLATE = {
 -- REAPER visual spacer (TCP gap) above each listed track. Sections, then subsections.
 local SPACER_ABOVE = {
   -- sections
-  "drum_bus", "bass_bus", "gtr_rhy_bus", "orch_syn_bus", "sfx_bus", "fx_inst_plate", "vocal_master", "sc_kick",
+  "fx_melodic_crushed", "instrument_bus", "drum_bus", "bass_bus", "fx_rhythm_room", "gtr_rhy_bus", "orch_syn_bus",
+  "sfx_bus", "fx_inst_plate", "vocal_master", "sc_kick",
   -- drum subsections
   "kick_bus", "snr_bus", "tom_bus", "oh_cym_bus", "room_bus", GGD_TRACK_NAME,
   -- bass, guitar, orch/synth and vocal subsections
-  "bass_high", "bass_di", "gtr_rhy_pitch", "gtr_rhy_amp_a", "gtr_rhy_amp_b", "gtr_ld_bus", "gtr_mel_bus", "syn_pad", "fx_hall", "vox_ld_dbl",
-  "vox_bgv_bus", "fx_vox_plate",
+  "bass_high", "bass_di", "gtr_rhy_di_l", "gtr_rhy_amp_a_l", "gtr_rhy_amp_b", "gtr_ld_bus", "gtr_mel_bus", "gtr_oct", "gtr_amb",
+  "syn_pad", "fx_hall", "vox_ld_dbl", "vox_bgv_bus", "fx_vox_plate",
+}
+
+-- Update mode renames a project track from its old template name (value) when the new name (key) is missing.
+local RENAMED_FROM = {
+  fx_melodic_crushed = "instruments_crushed",
+  gtr_rhy_di_l       = "gtr_rhy_l",
+  gtr_rhy_di_r       = "gtr_rhy_r",
+  gtr_rhy_amp_a_l    = "gtr_rhy_amp_a",
+  orch_str           = "orch_str_vln",
 }
 
 --------------------------------------------------------------------------------
@@ -347,6 +378,10 @@ local function validate(tracks)
   if tracks[1] and tracks[1].level ~= 0 then fail("first track must be level 0") end
   for _, name in ipairs(SPACER_ABOVE) do
     if not by_name[name] then fail("SPACER_ABOVE: " .. name .. " not in TEMPLATE") end
+  end
+  for new_name, old_name in pairs(RENAMED_FROM) do
+    if not by_name[new_name] then fail("RENAMED_FROM: " .. new_name .. " not in TEMPLATE") end
+    if by_name[old_name] then fail("RENAMED_FROM: old name " .. old_name .. " is still in TEMPLATE") end
   end
   for _, track in ipairs(tracks) do
     for _, send in ipairs(track.sends) do
@@ -533,22 +568,28 @@ local function scan_project()
 end
 
 -- handles: template name -> its one project track. ambiguous: template names used more than once.
+-- renames: template name -> the old name its project track still carries.
 local function match_template(tracks, project)
   local count, entry_of = {}, {}
   for _, entry in ipairs(project) do
     count[entry.name] = (count[entry.name] or 0) + 1
     entry_of[entry.name] = entry
   end
-  local handles, entries, ambiguous = {}, {}, {}
+  local handles, entries, ambiguous, renames = {}, {}, {}, {}
   for _, track in ipairs(tracks) do
+    local old_name = RENAMED_FROM[track.name]
     if count[track.name] == 1 then
       handles[track.name] = entry_of[track.name].handle
       entries[track.name] = entry_of[track.name]
     elseif count[track.name] then
       ambiguous[track.name] = true
+    elseif old_name and count[old_name] == 1 then
+      handles[track.name] = entry_of[old_name].handle
+      entries[track.name] = entry_of[old_name]
+      renames[track.name] = old_name
     end
   end
-  return handles, entries, ambiguous
+  return handles, entries, ambiguous, renames
 end
 
 local function project_sends(handle)
@@ -815,12 +856,20 @@ end
 
 -- Lists every difference in apply order: track inserts and properties, moves, sends, send deletes.
 -- A diff with `requires` runs only when those diffs are approved. An `auto` diff is never prompted.
-local function collect_differences(tracks, handles, entries, ambiguous, notes)
+local function collect_differences(tracks, handles, entries, ambiguous, renames, notes)
   local diffs, skipped, inserts, deletes, template_names, name_of = {}, {}, {}, {}, {}, {}
   for _, track in ipairs(tracks) do template_names[track.name] = true end
   for name, handle in pairs(handles) do name_of[handle] = name end
   local function add(diff) diffs[#diffs + 1] = diff end
   local function skip(name, change, reason) skipped[#skipped + 1] = { track = name, change = change, reason = reason } end
+
+  for _, track in ipairs(tracks) do
+    local old_name, handle = renames[track.name], handles[track.name]
+    if old_name then
+      add({ track = track.name, change = "rename track", now = old_name, want = track.name,
+        apply = function() reaper.GetSetMediaTrackInfo_String(handle, "P_NAME", track.name, true) end })
+    end
+  end
 
   for _, track in ipairs(tracks) do
     local parent = track.parent
@@ -974,7 +1023,7 @@ local function project_notes(tracks, project, handles)
     end
   end
   for _, entry in ipairs(project) do
-    if not in_template[entry.name] then notes.extra_tracks[#notes.extra_tracks + 1] = entry.name end
+    if not in_template[entry.name] and not template_handle[entry.handle] then notes.extra_tracks[#notes.extra_tracks + 1] = entry.name end
   end
   return notes
 end
@@ -1012,9 +1061,9 @@ end
 
 local function update_project(tracks)
   local project = scan_project()
-  local handles, entries, ambiguous = match_template(tracks, project)
+  local handles, entries, ambiguous, renames = match_template(tracks, project)
   local notes = project_notes(tracks, project, handles)
-  local diffs, skipped = collect_differences(tracks, handles, entries, ambiguous, notes)
+  local diffs, skipped = collect_differences(tracks, handles, entries, ambiguous, renames, notes)
   local total, missing = 0, 0
   for _, diff in ipairs(diffs) do
     if not diff.auto then total = total + 1 end

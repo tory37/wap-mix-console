@@ -11,9 +11,12 @@ local ONLY_SELECTED_TRACKS = false
 -- DI level is the amp sim's input gain. Normalize DIs before you dial the amps, so every
 -- song hits the amp at the same level. If the amps are already dialed, set this true:
 -- moving the DI level would change the amp tone. Matches the template DI tracks by name
--- (the rhythm DIs carry no _di suffix), plus any track name ending in _di.
+-- (the rhythm DIs end in _di_l / _di_r; the pre-v1.7 names still match), plus any track name ending in _di.
 local SKIP_DI_TRACKS = false
-local DI_TRACK_NAMES = { bass_di = true, gtr_rhy_l = true, gtr_rhy_r = true }
+local DI_TRACK_NAMES = {
+  bass_di = true, gtr_rhy_di_l = true, gtr_rhy_di_r = true,
+  gtr_rhy_l = true, gtr_rhy_r = true,
+}
 local DI_TRACK_NAME_PATTERN = "_di$"
 
 local UNDO_LABEL = "WAP: normalize tracks to common gain"

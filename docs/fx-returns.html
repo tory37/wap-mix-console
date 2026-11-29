@@ -44,11 +44,11 @@
           <tr><td><a href="#fx-snr-plate"><code>fx_snr_plate</code></a></td><td><code>snr_bus</code> (<span class="mono">-12 dB</span>, template) + subtle <code>tom_bus</code> (<span class="mono">-8 to -10 dB</span>)</td><td>Into <code>drum_bus</code></td></tr>
           <tr><td><a href="#fx-vox-plate"><code>fx_vox_plate</code></a></td><td><code>vox_ld</code>, <code>vox_ld_dbl</code>, <code>vox_bgv_bus</code>. Screams stay dry.</td><td>Inside <code>vocal_master</code>. Ducked <span class="mono">2&ndash;3 dB</span> by <code>sc_spotlight</code></td></tr>
           <tr><td><a href="#fx-vox-slap"><code>fx_vox_slap</code></a></td><td><code>vox_ld_bus</code></td><td>Inside <code>vocal_master</code></td></tr>
-          <tr><td><a href="#fx-vox-dly"><code>fx_vox_dly</code></a></td><td><code>vox_ld_bus</code> (automated throws; the send starts at <span class="mono">-inf</span>)</td><td>Inside <code>vocal_master</code>. Ducked <span class="mono">3&ndash;4 dB</span> by <code>sc_spotlight</code></td></tr>
+          <tr><td><a href="#fx-vox-dly"><code>fx_vox_dly</code></a></td><td><code>vox_ld_bus</code> (the send starts at <span class="mono">-12 dB</span>; automate throws on top)</td><td>Inside <code>vocal_master</code>. Ducked <span class="mono">3&ndash;4 dB</span> by <code>sc_spotlight</code></td></tr>
           <tr><td><a href="#fx-inst-plate"><code>fx_inst_plate</code></a></td><td><code>gtr_ld_bus</code></td><td>Directly in <code>instrument_bus</code>. Ducked <span class="mono">2&ndash;3 dB</span> by <code>sc_spotlight</code></td></tr>
           <tr><td><a href="#fx-inst-dly"><code>fx_inst_dly</code></a></td><td><code>gtr_ld_bus</code>, <code>syn_arp</code> (ANA 2), <code>syn_ld</code> (automated throws; the send starts at <span class="mono">-inf</span>)</td><td>Directly in <code>instrument_bus</code>. Ducked <span class="mono">3&ndash;4 dB</span> by <code>sc_spotlight</code></td></tr>
           <tr><td><a href="#fx-vox-hall"><code>fx_vox_hall</code></a></td><td><code>vox_bgv_bus</code></td><td>Inside <code>vocal_master</code>. Ducked <span class="mono">2&ndash;3 dB</span> by <code>sc_spotlight</code></td></tr>
-          <tr><td><a href="#fx-hall"><code>fx_hall</code></a></td><td>Strings (<code>orch_str_vln</code>, <code>orch_str_vc</code>), <code>syn_pad</code> (ANA 2), <code>gtr_mel_bus</code>. No percussion. No vocals.</td><td>Directly in <code>instrument_bus</code>, beside <code>orch_syn_bus</code>, so guitar tails skip the orch glue</td></tr>
+          <tr><td><a href="#fx-hall"><code>fx_hall</code></a></td><td>Strings (<code>orch_str</code>), <code>syn_pad</code> (ANA 2), <code>gtr_mel_bus</code>, <code>gtr_oct</code>, <code>gtr_amb</code>. No percussion. No vocals.</td><td>Directly in <code>instrument_bus</code>, beside <code>orch_syn_bus</code>, so guitar tails skip the orch glue</td></tr>
         </tbody>
       </table>
     </div>
@@ -186,7 +186,7 @@
     </ol>
 
     <h3 id="fx-vox-dly">fx_vox_dly</h3>
-    <p>The template sets the <code>vox_ld_bus</code> send to <code>-inf</code>, so the delay is silent until you automate it. Write send-volume automation on the words you want to throw.</p>
+    <p>The template sets the <code>vox_ld_bus</code> send to <code>-12 dB</code>, so the delay is always on under the lead. For throws only, pull it to <code>-inf</code> and write send-volume automation on the words you want to throw.</p>
     <ol class="rack">
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">1</div>
@@ -293,7 +293,7 @@
     </div>
 
     <h3 id="fx-hall">fx_hall</h3>
-    <p>Fed post-fader by the strings (<code>orch_str_vln</code>, <code>orch_str_vc</code>), <code>syn_pad</code> and <code>gtr_mel_bus</code>, each at <code>-12 dB</code> (template starting point; ride between about <code>-14</code> and <code>-10.5 dB</code>). The return sits directly in <code>instrument_bus</code>, so guitar tails skip the <code>orch_syn_bus</code> glue.</p>
+    <p>Fed post-fader by the strings (<code>orch_str</code>), <code>syn_pad</code> and <code>gtr_mel_bus</code>, each at <code>-12 dB</code> (template starting point; ride between about <code>-14</code> and <code>-10.5 dB</code>). <code>gtr_oct</code> adds a post-fader send at <code>-16 dB</code>, and <code>gtr_amb</code> a pre-fader send at <code>-14 dB</code>. The return sits directly in <code>instrument_bus</code>, so guitar tails skip the <code>orch_syn_bus</code> glue.</p>
     <ol class="rack">
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">1</div>
@@ -393,7 +393,7 @@
         <tbody>
           <tr><td><a href="vocals.html#lead-chain"><code>vox_ld_bus</code></a></td><td><span class="mono">350&ndash;400 Hz</span></td><td><span class="mono">2.5&ndash;4.5</span> Soft / Hard</td><td>Tames 2.5&ndash;4.5 kHz throat bite and sibilance. Protects chest body.</td></tr>
           <tr><td><a href="drums.html"><code>oh_cym_bus</code></a></td><td><span class="mono">1.5&ndash;2.0 kHz</span></td><td><span class="mono">2.0&ndash;3.5</span> Soft</td><td>Smooths crash wash. Leaves snare bleed untouched. Never on shells.</td></tr>
-          <tr><td><a href="guitars.html#rhythm-chain"><code>gtr_rhy_bus</code></a></td><td><span class="mono">1.5&ndash;2.0 kHz</span></td><td><span class="mono">2.0&ndash;3.0</span> Soft</td><td>Removes 3.5&ndash;4.5 kHz fizz. Protects 100&ndash;250 Hz chugs.</td></tr>
+          <tr><td><a href="guitars.html#rhythm-chain"><code>gtr_rhy_bus</code></a></td><td><span class="mono">About 3.5 kHz (high cut about 6.5 kHz)</span></td><td>Backed off, Soft</td><td>Tames 3.5&ndash;6.5 kHz fizz. Keeps off the chugs and the vocal core.</td></tr>
           <tr><td><a href="guitars.html#lead-chain"><code>gtr_ld_bus</code></a></td><td><span class="mono">600 Hz&ndash;1.0 kHz</span></td><td><span class="mono">2.0&ndash;3.5</span> Soft</td><td>Rounds 2.5&ndash;5 kHz ice-pick bends.</td></tr>
           <tr><td><a href="orchestral.html#bus"><code>orch_syn_bus</code></a></td><td><span class="mono">300&ndash;500 Hz</span></td><td><span class="mono">2.0&ndash;3.5</span> Soft</td><td>Softens saw buzz and bow edge.</td></tr>
           <tr><td><a href="mix-bus.html"><code>print_bus</code></a> (opt)</td><td><span class="mono">250 Hz</span></td><td><span class="mono">0.8&ndash;1.2</span> max, Soft</td><td>Only if dense choruses stack upper-mid harshness.</td></tr>

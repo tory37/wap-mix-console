@@ -120,7 +120,7 @@
 
     <h3 id="stage-01">Stage 01 procedure</h3>
     <ol class="steps">
-      <li><div><span class="steps__title">Park faders</span><p>Set all track and bus faders to <code>0.00 dB</code> unity. One exception: the template sets the <code>fx_crush</code> return fader to <code>-16 dB</code>. That return sits after its plugins, so it sets the blend, not the plugin input.</p></div></li>
+      <li><div><span class="steps__title">Park faders</span><p>Set all track and bus faders to <code>0.00 dB</code> unity. One exception: the template sets the <code>fx_crush</code> return fader to <code>-13 dB</code>. That return sits after its plugins, so it sets the blend, not the plugin input.</p></div></li>
       <li><div><span class="steps__title">Bypass track FX</span><p>Hear the raw source only.</p></div></li>
       <li><div><span class="steps__title">Trim clip gain</span><p>Drag the top edge of each audio item. Or press <kbd>F2</kbd> and set Take volume.</p></div></li>
       <li><div><span class="steps__title">Turn down VSTi outputs</span><p>Lower the master output on DjinnBass, ANA 2 and LABS. Leave the GGD output alone. The template's 16 GGD output sends sit at <code>-10 dB</code>, and they are the GGD trim. Do not trim GGD again: two trims stack and leave the kit tracks too low.</p></div></li>
@@ -181,7 +181,7 @@
     <ol class="steps">
       <li><div><span class="steps__title">Park all faders at <code>0.00 dB</code> unity</span><p>Never pull a fader down to fix a hot DI, vocal or synth preset. REAPER faders have maximum resolution near <code>0.00 dB</code>.</p></div></li>
       <li><div><span class="steps__title">Trim pre-FX with clip gain or VSTi out</span><p>Drag item top edges or use <kbd>F2</kbd> Item Properties. Adjust VSTi output knobs or Slot 1 <code>JS: Volume Adjustment</code>. Target <code class="val-ok">-12 to -10 dBFS</code> peak.</p></div></li>
-      <li><div><span class="steps__title">Watch summing headroom</span><p>Expect <code>instrument_bus</code> at <code class="val-warn">-4 to -3 dBFS</code> and <code>vocal_master</code> at <code class="val-warn">-7 to -6 dBFS</code>. <code>print_bus</code> then receives <code class="val-warn">-2 to -1 dBFS</code> peaks. Much hotter: go back to the raw-track trims, not the faders. (reasoning) The low <code>instruments_crushed</code> blend adds a little on top. If <code>print_bus</code> runs hot only after you blend it in, lower that fader.</p></div></li>
+      <li><div><span class="steps__title">Watch summing headroom</span><p>Expect <code>instrument_bus</code> at <code class="val-warn">-4 to -3 dBFS</code> and <code>vocal_master</code> at <code class="val-warn">-7 to -6 dBFS</code>. <code>print_bus</code> then receives <code class="val-warn">-2 to -1 dBFS</code> peaks. Much hotter: go back to the raw-track trims, not the faders. (reasoning) The low <code>fx_melodic_crushed</code> blend adds a little on top. If <code>print_bus</code> runs hot only after you blend it in, lower that fader.</p></div></li>
       <li><div><span class="steps__title">Gain-match every plugin on/off</span><p>Match bypassed and active loudness on Coffee The Pun, FG-116 and JW/JST Bus Glue. Louder always sounds better. Gain-matching removes that bias.</p></div></li>
     </ol>
   </section>

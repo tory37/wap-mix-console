@@ -42,7 +42,7 @@
         </dl>
       </div>
     </div>
-    <p>Amplifier Power OFF bypasses the Pre-Processed Tones. Send the clean DI (<code>bass_di</code>) at <code>0.0 dB</code> into both <code>bass_low</code> and <code>bass_high</code>. Bonecrusher sits in <code>bass_high</code> slot 1, so the sub band stays clean.</p>
+    <p>Amplifier Power OFF bypasses the Pre-Processed Tones. Send the clean DI (<code>bass_di</code>) at <code>0.0 dB</code> into both <code>bass_low</code> and <code>bass_high</code>. Bonecrusher sits in <code>bass_high</code> slot 2, after a <code>180 Hz</code> high pass, so the sub band stays clean. Both bands send to <code>bass_bus</code> with the parent send off. <code>bass_high</code> also takes an <code>sc_snare</code> key.</p>
   </section>
 
   <section class="section">
@@ -67,14 +67,14 @@
     <ol class="steps">
       <li><div><span class="steps__title">Use minimum-phase filters</span><p><code>24 dB/oct</code>: TDR Nova HP/LP Slope, or two stacked ReaEQ pass bands. Set each stacked band to Q <code>0.707</code> (Bandwidth about <code>1.9 oct</code>). Two Butterworth bands stack into a 24 dB/oct split that sums flat (reasoning). They replace ReaFIR. Zero latency, sharp sub transients.</p></div></li>
       <li><div><span class="steps__title">Play a sustained low note</span><p>Keep <code>bass_low</code> and <code>bass_high</code> both active.</p></div></li>
-      <li><div><span class="steps__title">Flip polarity on one band</span><p>Use the track Phase button, or <code>JS: Utility/chanmix2</code> Left Phase and Right Phase = Invert.</p></div></li>
+      <li><div><span class="steps__title">Flip polarity on bass_high</span><p>Check the high band against the sub. Use the track Phase button, or <code>JS: Utility/chanmix2</code> Left Phase and Right Phase = Invert.</p></div></li>
       <li><div><span class="steps__title">Keep the thicker setting</span><p>Listen at <code>180 Hz</code>. Pick the fuller result. A pure filter split sums in phase, so a flip would notch. Bonecrusher and the compressors shift phase, so trust the ear test (reasoning).</p></div></li>
     </ol>
   </section>
 
   <section class="section">
     <h2 id="bass-low">bass_low (&lt;180 Hz) chain</h2>
-    <p>Six slots. Slammed sub, harmonic floor, kick duck last.</p>
+    <p>Seven slots. Slammed sub, light drive, then the 180 Hz low pass after the drive, kick duck last.</p>
     <ol class="rack">
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">1</div>
@@ -85,11 +85,11 @@
             <span class="tag">FILTER</span>
             <button type="button" class="copy-btn" data-copy="low-1" aria-label="Copy bass_low slot 1 settings"></button>
           </div>
-          <dl class="kv" id="low-1" data-copy-title="bass_low Slot 1 - ReaEQ">
-            <div class="kv__item"><dt>LPF</dt><dd>24 dB/oct @ 180 Hz (two stacked Low Pass bands, each Q 0.707) <span class="chip">unverified</span></dd></div>
-            <div class="kv__item"><dt>HPF</dt><dd>24 dB/oct @ 30&ndash;35 Hz (two stacked High Pass bands, each Q 0.707) <span class="chip">unverified</span></dd></div>
+          <dl class="kv" id="low-1" data-copy-title="bass_low Slot 1 - ReaEQ (HPF)">
+            <div class="kv__item"><dt>HPF</dt><dd>24 dB/oct @ 32&ndash;38 Hz (two stacked High Pass bands, each Q 0.707) <span class="chip">unverified</span></dd></div>
+            <div class="kv__item"><dt>LPF</dt><dd>None here. It moves to slot 4, after the drive</dd></div>
           </dl>
-          <p class="rack__why">Isolates the sub fundamentals at zero latency. The HPF sits below the <code>49 Hz</code> low G. At 40&ndash;45 Hz it would cut the low G fundamental by several dB more than Bb.</p>
+          <p class="rack__why">Clears rumble under the sub at zero latency. The HPF sits below the <code>49 Hz</code> low G and the <code>51.9 Hz</code> G# of this song. At 40&ndash;45 Hz it would cut the low G fundamental by several dB more than Bb.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
             <span class="alt"><span class="alt__tag">OTHER</span><span class="alt__name">TDR Nova</span></span>
@@ -109,8 +109,9 @@
             <div class="kv__item"><dt>Mono</dt><dd>Track Width 0 (the template sets it)</dd></div>
             <div class="kv__item"><dt>Weight</dt><dd>+2 dB @ 55&ndash;65 Hz</dd></div>
             <div class="kv__item"><dt>Kick slot</dt><dd>-2.5 dB @ 80 Hz</dd></div>
+            <div class="kv__item"><dt>Chug overlap</dt><dd>Bell, -2 to -3.5 dB @ 145&ndash;160 Hz</dd></div>
           </dl>
-          <p class="rack__why">The template already sets <code>bass_low</code> width to 0, so the sub sits dead center with no mono plugin. The weight boost sits in the <code>49&ndash;70 Hz</code> range the bass owns. The kick slot opens the <code>75&ndash;85 Hz</code> kick punch.</p>
+          <p class="rack__why">The template already sets <code>bass_low</code> width to 0, so the sub sits dead center with no mono plugin. The weight boost sits in the <code>49&ndash;70 Hz</code> range the bass owns. The kick slot opens the <code>75&ndash;85 Hz</code> kick punch. Reasoning: the 145&ndash;160 Hz bell clears the guitar palm-mute thump (120&ndash;160 Hz) just under the split.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
             <span class="alt"><span class="alt__tag">STOCK</span><span class="alt__name">ReaEQ for the EQ moves</span></span>
@@ -130,7 +131,7 @@
             <div class="kv__item"><dt>Thickness</dt><dd>6&ndash;10 (starting point; Slate's docs give no scale)</dd></div>
             <div class="kv__item"><dt>Shimmer</dt><dd>0</dd></div>
           </dl>
-          <p class="rack__why">Slate: Thickness boosts the low end for fatness, punch and body. Raise it until low Drop G&ndash;Bb notes read on small speakers.</p>
+          <p class="rack__why">This is the light drive on the sub. Slate: Revival borrows aspects of "tubes, tape, transformers", and Thickness boosts the low end for fatness, punch and body. Raise it until low Drop G&ndash;Bb notes read on small speakers. Reasoning: the drive adds harmonics above 180 Hz, so the low pass comes after it in slot 4.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
             <span class="alt"><span class="alt__tag">SLATE</span><span class="alt__name">AirEQ Earth, raise Earth (one knob, no frequency control)</span></span>
@@ -141,12 +142,31 @@
         <div class="rack__num" aria-hidden="true">4</div>
         <div class="rack__body">
           <div class="rack__head">
+            <h4 class="rack__name">ReaEQ (LPF after the drive)</h4>
+            <span class="chip">REAPER</span>
+            <span class="tag">FILTER</span>
+            <button type="button" class="copy-btn" data-copy="low-lpf" aria-label="Copy bass_low slot 4 settings"></button>
+          </div>
+          <dl class="kv" id="low-lpf" data-copy-title="bass_low Slot 4 - ReaEQ (LPF)">
+            <div class="kv__item"><dt>LPF</dt><dd>24 dB/oct @ 180 Hz (two stacked Low Pass bands, each Q 0.707) <span class="chip">unverified</span></dd></div>
+          </dl>
+          <p class="rack__why">Sets the top of the split after the drive, so the drive's upper harmonics never leak into the <code>bass_high</code> band or the guitar chug range.</p>
+          <div class="alts">
+            <span class="label alts__title">Alternatives</span>
+            <span class="alt"><span class="alt__tag">OTHER</span><span class="alt__name">TDR Nova, LP 180 Hz, slope 24 dB/oct</span></span>
+          </div>
+        </div>
+      </li>
+      <li class="rack__slot">
+        <div class="rack__num" aria-hidden="true">5</div>
+        <div class="rack__body">
+          <div class="rack__head">
             <h4 class="rack__name">VM FG-116</h4>
             <span class="chip">Slate</span>
             <span class="tag">COMP</span>
-            <button type="button" class="copy-btn" data-copy="low-4" aria-label="Copy bass_low slot 4 settings"></button>
+            <button type="button" class="copy-btn" data-copy="low-4" aria-label="Copy bass_low slot 5 settings"></button>
           </div>
-          <dl class="kv" id="low-4" data-copy-title="bass_low Slot 4 - FG-116 (Stage 1 smash)">
+          <dl class="kv" id="low-4" data-copy-title="bass_low Slot 5 - FG-116 (Stage 1 smash)">
             <div class="kv__item"><dt>Ratio</dt><dd>12:1 (or 8:1) (starting point)</dd></div>
             <div class="kv__item"><dt>Attack</dt><dd>Fast (clockwise). No ms scale; it is fast even fully counter-clockwise</dd></div>
             <div class="kv__item"><dt>Release</dt><dd>Fast (clockwise). No ms scale; set by ear</dd></div>
@@ -161,15 +181,15 @@
         </div>
       </li>
       <li class="rack__slot">
-        <div class="rack__num" aria-hidden="true">5</div>
+        <div class="rack__num" aria-hidden="true">6</div>
         <div class="rack__body">
           <div class="rack__head">
             <h4 class="rack__name">ReaLimit</h4>
             <span class="chip">REAPER</span>
             <span class="tag">LIMIT</span>
-            <button type="button" class="copy-btn" data-copy="low-5" aria-label="Copy bass_low slot 5 settings"></button>
+            <button type="button" class="copy-btn" data-copy="low-5" aria-label="Copy bass_low slot 6 settings"></button>
           </div>
-          <dl class="kv" id="low-5" data-copy-title="bass_low Slot 5 - ReaLimit (Stage 2 brickwall)">
+          <dl class="kv" id="low-5" data-copy-title="bass_low Slot 6 - ReaLimit (Stage 2 brickwall)">
             <div class="kv__item"><dt>Threshold</dt><dd>-12.00 dB</dd></div>
             <div class="kv__item"><dt>Brickwall ceiling</dt><dd>-12.00 dB (same as Threshold = 0 dB makeup)</dd></div>
             <div class="kv__item"><dt>Target GR</dt><dd>3.0&ndash;4.5 dB</dd></div>
@@ -182,15 +202,15 @@
         </div>
       </li>
       <li class="rack__slot">
-        <div class="rack__num" aria-hidden="true">6</div>
+        <div class="rack__num" aria-hidden="true">7</div>
         <div class="rack__body">
           <div class="rack__head">
             <h4 class="rack__name">ReaComp</h4>
             <span class="chip">REAPER</span>
             <span class="tag">DUCK</span>
-            <button type="button" class="copy-btn" data-copy="low-6" aria-label="Copy bass_low slot 6 settings"></button>
+            <button type="button" class="copy-btn" data-copy="low-6" aria-label="Copy bass_low slot 7 settings"></button>
           </div>
-          <dl class="kv" id="low-6" data-copy-title="bass_low Slot 6 - ReaComp sc_kick ducker">
+          <dl class="kv" id="low-6" data-copy-title="bass_low Slot 7 - ReaComp sc_kick ducker">
             <div class="kv__item"><dt>Key</dt><dd>sc_kick (Aux L+R, ch 3/4)</dd></div>
             <div class="kv__item"><dt>Attack</dt><dd>2 ms</dd></div>
             <div class="kv__item"><dt>Release</dt><dd>50&ndash;65 ms</dd></div>
@@ -241,21 +261,20 @@
         <div class="rack__num" aria-hidden="true">1</div>
         <div class="rack__body">
           <div class="rack__head">
-            <h4 class="rack__name">Bassforge Bonecrusher</h4>
-            <span class="chip">JST</span>
-            <span class="tag">AMP</span>
-            <button type="button" class="copy-btn" data-copy="high-1" aria-label="Copy bass_high slot 1 settings"></button>
+            <h4 class="rack__name">TDR Nova (HPF before the amp)</h4>
+            <span class="chip">Tokyo Dawn</span>
+            <span class="tag">FILTER</span>
+            <button type="button" class="copy-btn" data-copy="high-hpf" aria-label="Copy bass_high slot 1 settings"></button>
           </div>
-          <dl class="kv" id="high-1" data-copy-title="bass_high Slot 1 - Bonecrusher">
-            <div class="kv__item"><dt>Input</dt><dd>Auto-calibrate: Shift + double-click the Input knob, play the busiest riff to 100%</dd></div>
-            <div class="kv__item"><dt>Preset</dt><dd>Best-sounding Skullcrusher preset, by ear (WAP uses Modern Rock)</dd></div>
+          <dl class="kv" id="high-hpf" data-copy-title="bass_high Slot 1 - TDR Nova HPF">
+            <div class="kv__item"><dt>HPF</dt><dd>24 dB/oct @ 180 Hz</dd></div>
+            <div class="kv__item"><dt>Bands</dt><dd>All off. Filter only</dd></div>
+            <div class="kv__item"><dt>Polarity</dt><dd>Check bass_high against bass_low after setting this (see the polarity check above)</dd></div>
           </dl>
-          <p class="rack__why">Mid snarl that locks to the 7-string rhythm guitars. It goes first, so the amp reacts to the full-range DI. URM filters the grit channel after the amp sim. The plugin holds two amp models. Skullcrusher gives a polished growl under a Breaking Benjamin or Red chorus, not raw fuzz (reasoning). The manual gives no knob values, so start from a preset and judge it in the mix.</p>
+          <p class="rack__why">Nova's input highpass is "adjustable from 6dB/Oct to 24dB/Oct". Filtering before the amp keeps the sub out of the drive, so the amp grits only the mids and the sub band owns everything under 180 Hz. Reasoning: an amp fed no sub stays tighter on Drop G# chugs.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
-            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">Bonecrusher amp model: heavier fuzz. Grind sets dry/fuzz blend, Crush drives the mids and highs, Scoop off</span></span>
-            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">Bassforge Hellraiser</span></span>
-            <span class="alt"><span class="alt__tag">SLATE</span><span class="alt__name">FG-Stress, Dist 3</span></span>
+            <span class="alt"><span class="alt__tag">STOCK</span><span class="alt__name">ReaEQ, two stacked High Pass bands at 180 Hz, each Q 0.707</span></span>
           </div>
         </div>
       </li>
@@ -263,20 +282,22 @@
         <div class="rack__num" aria-hidden="true">2</div>
         <div class="rack__body">
           <div class="rack__head">
-            <h4 class="rack__name">TDR Nova</h4>
-            <span class="chip">Tokyo Dawn</span>
-            <span class="tag">DYN EQ</span>
-            <button type="button" class="copy-btn" data-copy="high-2" aria-label="Copy bass_high slot 2 settings"></button>
+            <h4 class="rack__name">Bassforge Bonecrusher</h4>
+            <span class="chip">JST</span>
+            <span class="tag">AMP</span>
+            <button type="button" class="copy-btn" data-copy="high-1" aria-label="Copy bass_high slot 2 settings"></button>
           </div>
-          <dl class="kv" id="high-2" data-copy-title="bass_high Slot 2 - TDR Nova">
-            <div class="kv__item"><dt>HPF</dt><dd>24 dB/oct @ 180 Hz</dd></div>
-            <div class="kv__item"><dt>Dynamic band</dt><dd>-2 to -3 dB @ 2&ndash;3 kHz</dd></div>
-            <div class="kv__item"><dt>Band SPLIT</dt><dd>ON (otherwise the band uses the W-Band ratio and times)</dd></div>
-            <div class="kv__item"><dt>Band Q</dt><dd>~2.5</dd></div>
-            <div class="kv__item"><dt>Ratio</dt><dd>3:1</dd></div>
-            <div class="kv__item"><dt>Attack / Release</dt><dd>3 ms / 50 ms</dd></div>
+          <dl class="kv" id="high-1" data-copy-title="bass_high Slot 2 - Bonecrusher">
+            <div class="kv__item"><dt>Input</dt><dd>Auto-calibrate: Shift + double-click the Input knob, play the busiest riff to 100%</dd></div>
+            <div class="kv__item"><dt>Preset</dt><dd>Best-sounding Skullcrusher preset, by ear (WAP uses Modern Rock)</dd></div>
           </dl>
-          <p class="rack__why">Strips sub energy after the amp. Tames fret clank only when it spikes. Enable SPLIT on the band first: Nova's manual says that without it, Ratio, Attack and Release fall back to the W-Band settings. If breakdowns get muddy with the 7-string chug, move both split points to about <code>250 Hz</code> together: this HPF and the <code>bass_low</code> LPF. Moving only one leaves a hole or an overlap.</p>
+          <p class="rack__why">Mid snarl that locks to the 7-string rhythm guitars. It sits after the 180 Hz high pass, so the amp sees no sub. URM filters the grit channel after the amp sim too, which the post-cab EQ and low pass below do. No amp knob values: Tory dials it by ear. The plugin holds two amp models. Skullcrusher gives a polished growl under a Breaking Benjamin or Red chorus, not raw fuzz (reasoning). The manual gives no knob values, so start from a preset and judge it in the mix.</p>
+          <div class="alts">
+            <span class="label alts__title">Alternatives</span>
+            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">Bonecrusher amp model: heavier fuzz. Grind sets dry/fuzz blend, Crush drives the mids and highs, Scoop off</span></span>
+            <span class="alt"><span class="alt__tag">JST</span><span class="alt__name">Bassforge Hellraiser</span></span>
+            <span class="alt"><span class="alt__tag">SLATE</span><span class="alt__name">FG-Stress, Dist 3</span></span>
+          </div>
         </div>
       </li>
       <li class="rack__slot">
@@ -289,11 +310,11 @@
             <button type="button" class="copy-btn" data-copy="high-3" aria-label="Copy bass_high slot 3 settings"></button>
           </div>
           <dl class="kv" id="high-3" data-copy-title="bass_high Slot 3 - JST EQ">
-            <div class="kv__item"><dt>Scoop</dt><dd>-2 to -3 dB @ 300&ndash;400 Hz, broad</dd></div>
-            <div class="kv__item"><dt>Pick</dt><dd>+2 to +3 dB @ 1.2&ndash;2 kHz</dd></div>
-            <div class="kv__item"><dt>LPF</dt><dd>4&ndash;5 kHz (6&ndash;7 kHz for more clank)</dd></div>
+            <div class="kv__item"><dt>Scoop</dt><dd>-3 to -5 dB @ 350&ndash;550 Hz, broad</dd></div>
+            <div class="kv__item"><dt>Pick</dt><dd>+2 to +4 dB @ 1.4&ndash;2.2 kHz</dd></div>
+            <div class="kv__item"><dt>LPF</dt><dd>None here. The 18 dB/oct LPF is on the Nova in slot 4 (JST EQ has no documented slope control)</dd></div>
           </dl>
-          <p class="rack__why">Clears low-mid mud. Pushes pick definition above the guitar chugs. Mark Mynett cuts the bass group at 385 Hz. He keeps 600 Hz, 900 Hz and 2 kHz on the distorted channel, and low-passes it at 2&ndash;5 kHz. A 4&ndash;5 kHz LPF keeps the bass warm and polished, not clanky.</p>
+          <p class="rack__why">After the cab. Clears low-mid mud. Pushes pick definition above the guitar chugs. Mark Mynett cuts the bass group at 385 Hz. He keeps 600 Hz, 900 Hz and 2 kHz on the distorted channel, and low-passes it at 2&ndash;5 kHz.</p>
           <div class="alts">
             <span class="label alts__title">Alternatives</span>
             <span class="alt"><span class="alt__tag">STOCK</span><span class="alt__name">ReaEQ</span></span>
@@ -305,12 +326,33 @@
         <div class="rack__num" aria-hidden="true">4</div>
         <div class="rack__body">
           <div class="rack__head">
+            <h4 class="rack__name">TDR Nova (LPF and clank)</h4>
+            <span class="chip">Tokyo Dawn</span>
+            <span class="tag">DYN EQ</span>
+            <button type="button" class="copy-btn" data-copy="high-2" aria-label="Copy bass_high slot 4 settings"></button>
+          </div>
+          <dl class="kv" id="high-2" data-copy-title="bass_high Slot 4 - TDR Nova">
+            <div class="kv__item"><dt>LPF</dt><dd>18 dB/oct @ 4.5&ndash;5.5 kHz <span class="chip">unverified</span></dd></div>
+            <div class="kv__item"><dt>Dynamic band</dt><dd>-2 to -3 dB @ 2&ndash;3 kHz</dd></div>
+            <div class="kv__item"><dt>Band SPLIT</dt><dd>ON (otherwise the band uses the W-Band ratio and times)</dd></div>
+            <div class="kv__item"><dt>Band Q</dt><dd>~2.5</dd></div>
+            <div class="kv__item"><dt>Ratio</dt><dd>3:1</dd></div>
+            <div class="kv__item"><dt>Attack / Release</dt><dd>3 ms / 50 ms</dd></div>
+            <div class="kv__item"><dt>Sidechain Input</dt><dd>INT SC. The sc_snare key on bass_high is for a separate instance (see below)</dd></div>
+          </dl>
+          <p class="rack__why">The 4.5&ndash;5.5 kHz low pass keeps the bass warm and polished, not clanky. Nova's LP SLOPE has seven steps between 6 and 24 dB/oct. The manual does not list each step, so confirm 18 is one. Tames fret clank only when it spikes. Enable SPLIT on the band first: Nova's manual says that without it, Ratio, Attack and Release fall back to the W-Band settings. If breakdowns get muddy with the 7-string chug, move both split points to about <code>250 Hz</code> together: the slot 1 HPF and the <code>bass_low</code> slot 4 LPF. Moving only one leaves a hole or an overlap.</p>
+        </div>
+      </li>
+      <li class="rack__slot">
+        <div class="rack__num" aria-hidden="true">5</div>
+        <div class="rack__body">
+          <div class="rack__head">
             <h4 class="rack__name">VM FG-116</h4>
             <span class="chip">Slate</span>
             <span class="tag">COMP</span>
-            <button type="button" class="copy-btn" data-copy="high-4" aria-label="Copy bass_high slot 4 settings"></button>
+            <button type="button" class="copy-btn" data-copy="high-4" aria-label="Copy bass_high slot 5 settings"></button>
           </div>
-          <dl class="kv" id="high-4" data-copy-title="bass_high Slot 4 - FG-116">
+          <dl class="kv" id="high-4" data-copy-title="bass_high Slot 5 - FG-116">
             <div class="kv__item"><dt>Ratio</dt><dd>4:1 &ndash; 8:1 (starting point)</dd></div>
             <div class="kv__item"><dt>Target GR</dt><dd>4&ndash;6 dB</dd></div>
           </dl>
@@ -318,14 +360,33 @@
         </div>
       </li>
     </ol>
+    <p><strong>sc_snare key.</strong> <code>bass_high</code> takes the <code>sc_snare</code> key on channels 3/4, Nova's native REAPER sidechain input. Nova's Sidechain Input is set per instance, so a snare duck needs its own TDR Nova with EXT SC, after slot 5. Use the same 1&ndash;2 dB dip as the <a href="guitars.html#rhythm-chain">rhythm bus snare duck</a> (reasoning). Daniel Braunstein keys guitars and bass from a snare sidechain bus.</p>
   </section>
 
   <section class="section">
     <h2 id="bass-bus">bass_bus glue</h2>
-    <p>Sums <code>bass_low</code> + <code>bass_high</code>. Peak target <code class="val-ok">-9 to -7 dBFS</code>.</p>
+    <p>Sums <code>bass_low</code> + <code>bass_high</code>. The bass sends to <code>bass_bus</code> with the parent send off. Peak target <code class="val-ok">-9 to -7 dBFS</code>.</p>
     <ol class="rack">
       <li class="rack__slot">
         <div class="rack__num" aria-hidden="true">1</div>
+        <div class="rack__body">
+          <div class="rack__head">
+            <h4 class="rack__name">TDR Nova (multiband, 40&ndash;180 Hz)</h4>
+            <span class="chip">Tokyo Dawn</span>
+            <span class="tag">MB COMP</span>
+            <button type="button" class="copy-btn" data-copy="bbus-mb" aria-label="Copy bass_bus multiband settings"></button>
+          </div>
+          <dl class="kv" id="bbus-mb" data-copy-title="bass_bus Slot 1 - TDR Nova multiband">
+            <div class="kv__item"><dt>Band</dt><dd>One band covering 40&ndash;180 Hz: Low-shelf at 180 Hz (reasoning: bass_low already clears below 32&ndash;38 Hz)</dd></div>
+            <div class="kv__item"><dt>Threshold</dt><dd>ON. Set for 3&ndash;4 dB GR</dd></div>
+            <div class="kv__item"><dt>Band SPLIT</dt><dd>ON, so the band listens to its own range</dd></div>
+            <div class="kv__item"><dt>Above 180 Hz</dt><dd>Untouched</dd></div>
+          </dl>
+          <p class="rack__why">The Nova manual covers multi-band compression with its dynamic bands. With SPLIT on, the band "listens to the band's own bandwidth". It holds the low end steady so the kick and bass feel huge without getting busy. The grit above 180 Hz keeps its motion.</p>
+        </div>
+      </li>
+      <li class="rack__slot">
+        <div class="rack__num" aria-hidden="true">2</div>
         <div class="rack__body">
           <div class="rack__head">
             <h4 class="rack__name">JST BG-Bass</h4>
@@ -333,7 +394,7 @@
             <span class="tag">GLUE</span>
             <button type="button" class="copy-btn" data-copy="bbus-1" aria-label="Copy bass_bus settings"></button>
           </div>
-          <dl class="kv" id="bbus-1" data-copy-title="bass_bus - JST BG-Bass">
+          <dl class="kv" id="bbus-1" data-copy-title="bass_bus Slot 2 - JST BG-Bass">
             <div class="kv__item"><dt>Method</dt><dd>Low + High</dd></div>
             <div class="kv__item"><dt>Threshold (meter screw) + Comp</dt><dd>Set Comp first. If the fixed threshold misses 2&ndash;3 dB GR, turn the screw by the GR meter</dd></div>
             <div class="kv__item"><dt>Mix</dt><dd>100%</dd></div>
@@ -372,17 +433,19 @@
           <tr><td>Sub never recovers in double kick runs</td><td>Release <code>50&ndash;65 ms</code>. Stay under 80 ms.</td><td>ReaComp</td></tr>
           <tr><td>Bass vanishes on phones</td><td>Revival Thickness <code>6&ndash;10</code> (starting point).</td><td>VM Revival</td></tr>
           <tr><td>Clank jumps out on hard hits</td><td>Dynamic band <code>-2 to -3 dB</code> at <code>2&ndash;3 kHz</code>.</td><td>TDR Nova</td></tr>
-          <tr><td>Low mids mud up with guitars</td><td>Scoop <code>-2 to -3 dB</code> at <code>300&ndash;400 Hz</code> on <code>bass_high</code>.</td><td>JST EQ</td></tr>
-          <tr><td>Low G weaker than Bb</td><td>bass_low HPF is too high. Set it to <code>30&ndash;35 Hz</code>.</td><td>ReaEQ</td></tr>
+          <tr><td>Low mids mud up with guitars</td><td>Scoop <code>-3 to -5 dB</code> at <code>350&ndash;550 Hz</code> on <code>bass_high</code>. Bell <code>-2 to -3.5 dB</code> at <code>145&ndash;160 Hz</code> on <code>bass_low</code>.</td><td>JST EQ</td></tr>
+          <tr><td>Sub swells under breakdowns</td><td>Multiband band on <code>40&ndash;180 Hz</code>, <code>3&ndash;4 dB GR</code>.</td><td>TDR Nova on bass_bus</td></tr>
+          <tr><td>Drive fuzz leaks above the split</td><td>Keep the <code>180 Hz</code> LPF after the drive on <code>bass_low</code>.</td><td>ReaEQ</td></tr>
+          <tr><td>Low G weaker than Bb</td><td>bass_low HPF is too high. Set it to <code>32&ndash;38 Hz</code>.</td><td>ReaEQ</td></tr>
           <tr><td>Vocal buried in choruses</td><td>Pull <code>bass_bus</code> 1 dB and compare.</td><td>Bass fader</td></tr>
           <tr><td>Sub sounds wide</td><td>Set <code>bass_low</code> track width to 0. Remove every FX send.</td><td>Track width</td></tr>
-          <tr><td>Breakdowns muddy with the 7-string chug</td><td>Move the <code>bass_high</code> HPF and the <code>bass_low</code> LPF to about <code>250 Hz</code> together.</td><td>TDR Nova + ReaEQ</td></tr>
+          <tr><td>Breakdowns muddy with the 7-string chug</td><td>Move the <code>bass_high</code> slot 1 HPF and the <code>bass_low</code> slot 4 LPF to about <code>250 Hz</code> together.</td><td>TDR Nova + ReaEQ</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <footer class="page-foot">Sources: original WAP blueprint manual (primary); REAPER architecture guide (180 Hz rationale, chanmix2 polarity, ReaComp detector, TDR Nova clank); REAPER Effects Guide (ReaLimit Link); TDR Nova manual (SPLIT mode); Slate Digital guide (Revival, AirEQ Earth, FG-2A); Slate FG-Bomber docs (Present mode on bass); JST Bassforge Bonecrusher manual (amp models, cab, input calibration, limiter section); JST/JW guide (BG-Bass); JST BG-Bass manual (vendor, Method); DjinnBass v1 manual, Submission Audio (playable range G0&ndash;D4); Making Modern Metal Part 3, Mark Mynett, Sound On Sound, 2018; Mix Analysis: How David Bendeth Mixed &ldquo;Shadow Moses&rdquo;, SonicScoop; Mixing Secrets Volume 2: Bass, URM Academy.</footer>
+  <footer class="page-foot">Sources: original WAP blueprint manual (primary); REAPER architecture guide (180 Hz rationale, chanmix2 polarity, ReaComp detector, TDR Nova clank); REAPER Effects Guide (ReaLimit Link); TDR Nova manual (SPLIT mode, HP/LP slopes, multi-band compression, per-instance sidechain input); Slate Digital guide (Revival, AirEQ Earth, FG-2A); Slate FG-Bomber docs (Present mode on bass); JST Bassforge Bonecrusher manual (amp models, cab, input calibration, limiter section); JST/JW guide (BG-Bass); JST BG-Bass manual (vendor, Method); DjinnBass v1 manual, Submission Audio (playable range G0&ndash;D4); Making Modern Metal Part 3, Mark Mynett, Sound On Sound, 2018; Mix Analysis: How David Bendeth Mixed &ldquo;Shadow Moses&rdquo;, SonicScoop; Mixing Secrets Volume 2: Bass, URM Academy.</footer>
 
 </div>
 </main>

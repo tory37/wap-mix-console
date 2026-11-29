@@ -30,7 +30,7 @@
           <tr><th scope="col">Bus / track</th><th scope="col">Pan</th><th scope="col">Sends</th><th scope="col">Parent</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>vox_ld_bus</code></td><td><span class="mono">Mono center</span></td><td>Post-fader &rarr; <code>fx_vox_slap</code> and <code>fx_vox_dly</code> (<code>-inf</code>, automated throws). Reaches the screams too.</td><td><code>vocal_master</code></td></tr>
+          <tr><td><code>vox_ld_bus</code></td><td><span class="mono">Mono center</span></td><td>Post-fader &rarr; <code>fx_vox_slap</code>, <code>fx_vox_dly</code> (<code>-12 dB</code>, ride or automate throws) and <code>fx_vox_hall</code> (<code>-16 dB</code>). Reaches the screams too.</td><td><code>vocal_master</code></td></tr>
           <tr><td><code>vox_ld</code></td><td><span class="mono">Center</span></td><td>Post-fader &rarr; <code>fx_vox_plate</code>. Pre-fader &rarr; <code>sc_spotlight</code>.</td><td><code>vox_ld_bus</code></td></tr>
           <tr><td><code>vox_ld_dbl</code></td><td><span class="mono">Center, width 0</span></td><td>Post-fader &rarr; <code>fx_vox_plate</code>. No spotlight key.</td><td><code>vox_ld_bus</code></td></tr>
           <tr><td><code>vox_scrm</code></td><td><span class="mono">Center</span></td><td>Pre-fader &rarr; <code>sc_spotlight</code>. No plate.</td><td><code>vox_ld_bus</code></td></tr>
@@ -465,7 +465,8 @@
       <div class="settings__body">
         <dl class="kv" id="vocals-lv-sends" data-copy-title="vox_ld_bus sends">
           <div class="kv__item"><dt>Post-fader</dt><dd>fx_vox_slap, -12 dB start (Bendeth slap: 80 ms)</dd></div>
-          <div class="kv__item"><dt>Post-fader</dt><dd>fx_vox_dly at -inf (automated throws)</dd></div>
+          <div class="kv__item"><dt>Post-fader</dt><dd>fx_vox_dly, -12 dB start (automate throws on top)</dd></div>
+          <div class="kv__item"><dt>Post-fader</dt><dd>fx_vox_hall, -16 dB start</dd></div>
           <div class="kv__item"><dt>Track sends</dt><dd>vox_ld and vox_ld_dbl &rarr; fx_vox_plate, post-fader, -12 dB start</dd></div>
         </dl>
       </div>
@@ -499,7 +500,7 @@
 
     <h3 id="delay-throws">Delay throws</h3>
     <ol class="steps">
-      <li><div><span class="steps__title">Automate the send</span><p>The send <code>vox_ld_bus</code> &rarr; <code>fx_vox_dly</code> sits at <code>-inf</code>. Draw send-level automation on it.</p></div></li>
+      <li><div><span class="steps__title">Automate the send</span><p>The template starts the send <code>vox_ld_bus</code> &rarr; <code>fx_vox_dly</code> at <code>-12 dB</code>. For throws only, pull it to <code>-inf</code> and draw send-level automation on it.</p></div></li>
       <li><div><span class="steps__title">Raise it on throw words</span><p>Lift the send only on the phrases you want repeated.</p></div></li>
       <li><div><span class="steps__title">Let the duck work</span><p>The return ducks <code>3&ndash;4 dB</code> from <code>sc_spotlight</code>. Repeats bloom in the gaps.</p></div></li>
     </ol>
